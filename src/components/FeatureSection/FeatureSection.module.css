@@ -1,0 +1,247 @@
+.section {
+  --ink: #111013;
+  --muted: #60606b;
+  --card: #f3f0ef;
+  --brand: #d90a2c;
+  --flame: #e8381e;
+  --amber: #ff9a3d;
+  --gutter: max(20px, calc((100% - 1180px) / 2));
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+
+  padding-block: clamp(72px, 10vw, 136px);
+  overflow: hidden;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'Inter Variable', Inter, sans-serif;
+}
+
+/* Header */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding-inline: var(--gutter);
+}
+
+.badge {
+  justify-self: start;
+  margin: 0;
+  padding: 7px 12px;
+  border: 1px solid #d8d4d3;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.heading {
+  grid-column: 1 / -1;
+  margin: 24px 0 0;
+  font-family: 'DM Sans Variable', 'DM Sans', sans-serif;
+  font-size: clamp(2.125rem, 1.35rem + 2.9vw, 3.375rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.intro {
+  grid-column: 1 / -1;
+  max-width: 27rem;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.intro p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.intro p + p {
+  margin-top: 8px;
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  grid-area: 1 / 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.toggle:hover {
+  background: #e6e1df;
+}
+
+.toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+/* Card row: starts on the text's left edge and runs off the screen */
+.scroller {
+  margin-top: clamp(20px, 3vw, 32px);
+  padding-block: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.scroller:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.list {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0 var(--gutter);
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: clamp(264px, 24vw, 312px);
+  min-height: clamp(300px, 26vw, 328px);
+  padding: 24px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--card);
+  transition: transform 0.5s var(--ease);
+}
+
+/* Heat rising from the bottom edge, brand red under the text */
+.card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    190% 100% at 22% 112%,
+    var(--brand) 46%,
+    var(--flame) 66%,
+    var(--amber) 82%,
+    #f8d3b0 94%,
+    var(--card) 108%
+  );
+  content: '';
+  opacity: 0;
+  transform: translateY(18%);
+  transition:
+    opacity 0.45s ease,
+    transform 0.7s var(--ease);
+}
+
+.icon svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+.title,
+.description {
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.title {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.description {
+  margin-top: 8px;
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-8px);
+  }
+
+  .card:hover::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  .card:hover :is(.title, .description) {
+    color: #fff;
+  }
+}
+
+@media (hover: none) {
+  .card[data-centered] {
+    transform: translateY(-8px);
+  }
+
+  .card[data-centered]::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  .card[data-centered] :is(.title, .description) {
+    color: #fff;
+  }
+}
+
+@media (min-width: 640px) {
+  .section {
+    --gutter: max(40px, calc((100% - 1180px) / 2));
+  }
+}
+
+@media (min-width: 900px) {
+  .toggle {
+    grid-area: 3 / 2;
+    align-self: end;
+  }
+
+  .intro {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy,
+  .toggle {
+    display: none;
+  }
+
+  .card,
+  .card::before,
+  .title,
+  .description {
+    transition: none;
+  }
+}
