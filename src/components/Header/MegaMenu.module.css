@@ -1,5 +1,7 @@
 .root {
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --panel-radius: 36px;
+  --preview-radius: 22px;
 }
 
 .trigger {
@@ -11,10 +13,6 @@
   height: 16px;
   margin-right: -3px;
   transition: transform 0.5s var(--ease);
-}
-
-.root[data-open] .trigger {
-  background: rgb(255 255 255 / 0.14);
 }
 
 .root[data-open] .trigger svg {
@@ -32,7 +30,7 @@
   max-height: calc(100dvh - 130px);
   padding: 14px 14px 14px clamp(22px, 2.4vw, 40px);
   border: 1px solid rgb(255 255 255 / 0.1);
-  border-radius: 30px;
+  border-radius: var(--panel-radius);
   background: radial-gradient(
       90% 130% at 0 100%,
       rgb(217 10 44 / 0.2),
@@ -162,13 +160,13 @@
   position: relative;
   min-height: clamp(340px, 27vw, 420px);
   overflow: hidden;
-  border-radius: 18px;
-  clip-path: inset(0 0 100% 0 round 18px);
+  border-radius: var(--preview-radius);
+  clip-path: inset(0 0 100% 0 round var(--preview-radius));
   transition: clip-path 0.3s;
 }
 
 .root[data-open] .preview {
-  clip-path: inset(0 round 18px);
+  clip-path: inset(0 round var(--preview-radius));
   transition: clip-path 0.95s 0.12s var(--ease);
 }
 
@@ -188,7 +186,7 @@
   position: absolute;
   inset: 11% 9% 0;
   overflow: hidden;
-  border-radius: 12px 12px 0 0;
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
   box-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
   transform: translateY(26%) rotate(3deg);
   transition: transform 0.45s ease-in;
@@ -203,16 +201,4 @@
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0s 0.45s;
-}
-
-.root[data-open] .scene[data-active] img {
-  transform: translateY(-38%);
-  transition: transform 16s 0.6s linear;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .root[data-open] .scene[data-active] img {
-    transform: none;
-  }
 }

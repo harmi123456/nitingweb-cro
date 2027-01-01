@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { usePageScroll } from '../ProjectsSection/usePageScroll.js'
 import { groups, projects } from './showcase.js'
 import { useDarkStage } from './useDarkStage.js'
 import { useTitleScene } from './useTitleScene.js'
@@ -44,18 +46,34 @@ function Title() {
   )
 }
 
-function Tile({ name, category, tone, size, art, images }) {
-  const pictures = images.map((src) => (
-    <img key={src} src={src} alt="" loading="lazy" decoding="async" />
-  ))
+function Device({ src, playing }) {
+  const { frameRef, pageRef } = usePageScroll(playing)
 
   return (
-    <li className={styles[size]} style={{ '--tone': tone }} data-watch>
+    <div ref={frameRef} className={styles.screen}>
+      <img ref={pageRef} src={src} alt="" loading="lazy" decoding="async" />
+    </div>
+  )
+}
+
+function Tile({ name, category, tone, size, art, images }) {
+  const [hovered, setHovered] = useState(false)
+
+  return (
+    <li
+      className={styles[size]}
+      style={{ '--tone': tone }}
+      data-watch
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+    >
       <div className={`${styles.art} ${styles[art]}`}>
         {art === 'device' ? (
-          <div className={styles.screen}>{pictures}</div>
+          <Device src={images[0]} playing={hovered} />
         ) : (
-          pictures
+          images.map((src) => (
+            <img key={src} src={src} alt="" loading="lazy" decoding="async" />
+          ))
         )}
       </div>
       <p>

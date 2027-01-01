@@ -12,48 +12,53 @@ export const navigation = [
     about: 'Optimized for fast loading.',
   },
   {
+    label: 'Services',
+    href: '#services',
+    about: 'Everything your store needs to convert.',
+  },
+  {
     label: 'Work',
     children: [
       {
         id: 'groomhere',
         group: 'Beauty & Grooming',
         label: 'Groomhere',
-        href: '#work',
+        href: '#our-work',
         about: 'D2C Brand',
       },
       {
         id: 'notrace',
         group: 'Beauty & Grooming',
         label: 'NoTrace',
-        href: '#work',
+        href: '#our-work',
         about: 'Beauty & Skincare',
       },
       {
         id: 'glowxie',
         group: 'Beauty & Grooming',
         label: 'Glowxie',
-        href: '#work',
+        href: '#our-work',
         about: 'Beauty & Personal Care',
       },
       {
         id: 'fashivly',
         group: 'Style & Recovery',
         label: 'Fashivly',
-        href: '#work',
+        href: '#our-work',
         about: 'Fashion Tech & Personal Styling',
       },
       {
         id: 'snooze',
         group: 'Style & Recovery',
         label: 'The Ultimate Snooze',
-        href: '#work',
+        href: '#our-work',
         about: 'Organic Mattresses',
       },
       {
         id: 'pillar',
         group: 'Style & Recovery',
         label: 'Pillar Performance',
-        href: '#work',
+        href: '#our-work',
         about: 'Sports Supplements',
       },
     ],
@@ -74,5 +79,10 @@ export const navigation = [
     about: 'Let’s find what’s holding your store back.',
   },
 ]
+
+export const linkTo = (href) =>
+  href.startsWith('http')
+    ? { href, target: '_blank', rel: 'noreferrer' }
+    : { href }
 
 export const destinations = navigation.flatMap((item) => item.children ?? item)

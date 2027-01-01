@@ -18,13 +18,14 @@
   margin: 0;
 }
 
-.section h3,
 .score,
 .saved,
-.shout {
+.shout,
+.revenue h3 {
   font-family: 'DM Sans Variable', 'DM Sans', sans-serif;
   font-weight: 600;
   letter-spacing: -0.045em;
+
 }
 
 .section sup {
@@ -61,14 +62,15 @@
   display: grid;
   gap: clamp(40px, 6vw, 64px);
   padding: var(--pad);
-  border-radius: clamp(28px, 3.4vw, 44px);
+  border-radius: var(--radius-l);
   background: var(--night);
   color: #fff;
 }
 
 .heading {
-  font-size: clamp(2.375rem, 1.3rem + 4.4vw, 4.5rem);
-  line-height: 1.02;
+  font: var(--headline);
+  letter-spacing: var(--headline-tracking);
+  text-transform: capitalize;
 }
 
 .mask {
@@ -190,7 +192,7 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 9px;
+  border-radius: var(--radius-s);
   background: #fff;
   color: var(--night);
   font-weight: 700;
@@ -286,7 +288,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  border-radius: clamp(28px, 3vw, 36px);
+  border-radius: var(--radius-l);
   background: linear-gradient(200deg, #ffe3c2, #ffb765);
   color: var(--night);
 }
@@ -390,9 +392,8 @@
   margin-top: -12%;
   padding: 0 var(--pad) var(--pad);
   font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.125rem);
-  font-weight: 500;
   line-height: 1.14;
-  letter-spacing: -0.035em;
+  text-transform: capitalize;
   text-wrap: balance;
 }
 
@@ -403,6 +404,7 @@
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.06em;
+  text-transform: none;
   white-space: nowrap;
 }
 
@@ -414,15 +416,15 @@
   flex-direction: column;
   align-items: flex-start;
   padding: var(--pad) var(--pad) 0;
-  border-radius: clamp(28px, 3vw, 36px);
+  border-radius: var(--radius-l);
   background: var(--brand);
   color: #fff;
-  clip-path: inset(0 99.8% 0 0 round 36px);
+  clip-path: inset(0 99.8% 0 0 round var(--radius-l));
   transition: clip-path 1.2s var(--ease);
 }
 
 .now[data-in] {
-  clip-path: inset(0 0 0 0 round 36px);
+  clip-path: inset(0 0 0 0 round var(--radius-l));
 }
 
 .now::before {
@@ -445,7 +447,7 @@
 .badge {
   padding: 9px 14px;
   border: 1px solid rgb(255 255 255 / 0.55);
-  border-radius: 12px;
+  border-radius: var(--radius-s);
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.2;
@@ -453,8 +455,9 @@
 
 .now h3 {
   margin: clamp(24px, 3vw, 36px) 0 18px;
-  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
-  line-height: 1.02;
+  font: var(--subheadline);
+  letter-spacing: var(--subheadline-tracking);
+  text-transform: capitalize;
   text-wrap: balance;
 }
 
@@ -578,7 +581,7 @@
   }
 
   to {
-    clip-path: inset(0 0 0 0 round 44px);
+    clip-path: inset(0 0 0 0 round var(--radius-l));
   }
 }
 

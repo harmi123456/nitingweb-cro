@@ -31,11 +31,9 @@
 }
 
 .intro h2 {
-  font-family: var(--display);
-  font-size: clamp(2.625rem, 6.5vw, 6.25rem);
-  font-weight: 600;
-  line-height: 0.96;
-  letter-spacing: -0.055em;
+  font: var(--headline);
+  letter-spacing: var(--headline-tracking);
+  text-transform: capitalize;
 }
 
 .intro h2 > span {
@@ -119,7 +117,7 @@
 }
 
 .review button:focus-visible {
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   outline: 2px solid var(--brand);
   outline-offset: -2px;
 }
@@ -240,11 +238,9 @@
 
 .panel h3 {
   padding-top: 6px;
-  font-family: var(--display);
-  font-size: 1.625rem;
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.045em;
+  font: var(--subheadline);
+  letter-spacing: var(--subheadline-tracking);
+  text-transform: capitalize;
   text-wrap: balance;
 }
 
@@ -302,56 +298,11 @@
 }
 
 .arrows button {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  overflow: hidden;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--ink);
-  cursor: pointer;
   pointer-events: auto;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    color 0.35s,
-    border-color 0.35s,
-    background-color 0.45s ease-out,
-    transform 0.5s var(--ease);
 }
 
-.arrows button::before {
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  background: var(--brand);
-  content: '';
-  transform: translateY(104%);
-  transition: transform 0.5s var(--ease);
-}
-
-.arrows button:active {
-  transform: scale(0.92);
-}
-
-.arrows button:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 3px;
-}
-
-.arrows svg {
-  position: relative;
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.5s var(--ease);
+.arrows .previous {
+  scale: -1 1;
 }
 
 .status {
@@ -374,23 +325,6 @@
 }
 
 @media (hover: hover) {
-  .arrows button:hover {
-    border-color: var(--brand);
-    color: #fff;
-  }
-
-  .arrows button:hover::before {
-    transform: none;
-  }
-
-  .arrows button:first-child:hover svg {
-    transform: translateX(-3px);
-  }
-
-  .arrows button:last-child:hover svg {
-    transform: translateX(3px);
-  }
-
   .review button:hover .author strong {
     color: var(--brand);
   }
@@ -406,6 +340,36 @@
 
 .stage:focus-within .stitch {
   animation-play-state: paused;
+}
+
+@media (max-width: 899.98px) {
+  .panel,
+  [data-open] > .panel {
+    --glide: cubic-bezier(0.65, 0, 0.35, 1);
+
+    transition:
+      grid-template-rows 0.6s var(--glide),
+      visibility 0s 0.6s;
+  }
+
+  [data-open] > .panel {
+    transition-delay: 0s;
+  }
+
+  .panel :is(h3, p) {
+    transform: translateX(calc(var(--side) * 48px));
+  }
+
+  .panel :is(h3, p),
+  [data-open] > .panel :is(h3, p) {
+    transition:
+      opacity 0.6s var(--glide),
+      transform 0.6s var(--glide);
+  }
+
+  [data-open] > .panel p + p {
+    transition-delay: 0s;
+  }
 }
 
 @media (min-width: 640px) {
@@ -554,14 +518,11 @@
   }
 
   .arrows button {
-    width: 52px;
-    height: 52px;
+    --height: 52px;
   }
 
   .panel h3 {
     padding-top: 0;
-    font-size: clamp(2rem, 3.3vw, 3.25rem);
-    line-height: 1.02;
   }
 
   .panel p {

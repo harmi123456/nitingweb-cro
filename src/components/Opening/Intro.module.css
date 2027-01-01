@@ -1,0 +1,116 @@
+.intro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100svh;
+  min-height: 520px;
+  padding: 0 var(--page-gutter) clamp(28px, 5svh, 56px);
+  overflow: hidden;
+  border-radius: 0 0 var(--radius-l) var(--radius-l);
+  background: #3a0a18;
+  color: #fff;
+  isolation: isolate;
+}
+
+.photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  will-change: transform;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  opacity: 0;
+  transform: scale(1.1);
+  transition:
+    opacity 0.6s,
+    transform 2.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 40%,
+    rgb(52 6 20 / 42%) 62%,
+    rgb(38 5 16 / 84%) 88%
+  );
+  content: '';
+}
+
+.intro[data-in] .photo img {
+  opacity: 1;
+  transform: none;
+}
+
+.copy {
+  text-align: center;
+}
+
+.copy h1 {
+  --words-delay: 250ms;
+
+  margin: 0;
+  font: var(--headline);
+  letter-spacing: var(--headline-tracking);
+  text-transform: capitalize;
+  text-wrap: balance;
+}
+
+.copy p {
+  margin: clamp(14px, 2.2svh, 22px) auto 0;
+  color: rgb(255 255 255 / 84%);
+  font: 400 1.0625rem/1.45 'Inter Variable', Inter, sans-serif;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: clamp(18px, 2.8svh, 28px);
+}
+
+.copy p,
+.actions {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(18px);
+}
+
+.intro[data-in] :is(.copy p, .actions) {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition:
+    opacity 0.7s var(--wait),
+    filter 0.7s var(--wait),
+    transform 1s var(--wait) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.copy p {
+  --wait: 1.2s;
+}
+
+.actions {
+  --wait: 1.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo img,
+  .copy p,
+  .actions {
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

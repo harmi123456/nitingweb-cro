@@ -26,7 +26,7 @@
   place-self: start;
   padding: 6px 13px;
   border: 1px solid rgb(17 16 19 / 22%);
-  border-radius: 8px;
+  border-radius: var(--radius-s);
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.3;
@@ -37,16 +37,10 @@
   gap: 16px;
 }
 
-.heading,
-.verdict {
-  font-family: 'DM Sans Variable', 'DM Sans', sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.055em;
-}
-
 .heading {
-  font-size: 12.4cqw;
-  line-height: 0.96;
+  font: var(--headline);
+  letter-spacing: var(--headline-tracking);
+  text-transform: capitalize;
 }
 
 .heading > span {
@@ -93,9 +87,10 @@
 
 .talk {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px 16px;
 }
 
 .talk p {
@@ -112,54 +107,6 @@
   line-height: 1.05;
   letter-spacing: -0.04em;
   text-wrap: balance;
-}
-
-.talk a {
-  position: relative;
-  display: grid;
-  flex: none;
-  place-content: center;
-  justify-items: center;
-  gap: 2px;
-  width: 108px;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 50%;
-  background: var(--brand);
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 0.6s var(--ease);
-}
-
-.talk a::before {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--ink);
-  content: '';
-  transform: translateY(102%);
-  transition: transform 0.6s var(--ease);
-}
-
-.talk a:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 4px;
-}
-
-.talk a > * {
-  position: relative;
-}
-
-.talk svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.6s var(--ease);
 }
 
 .band {
@@ -229,8 +176,8 @@
 }
 
 .verdict {
-  font-size: 17.5cqw;
-  line-height: 0.98;
+  font: var(--headline);
+  letter-spacing: var(--headline-tracking);
 }
 
 .line,
@@ -290,7 +237,7 @@
 .screen {
   position: relative;
   overflow: hidden;
-  border-radius: clamp(12px, 1.5cqw, 22px);
+  border-radius: var(--radius-m);
   box-shadow: 0 40px 60px -36px rgb(60 10 20 / 60%);
   transform: translateY(calc((1 - var(--drawn)) * 90px))
     rotateY(calc(var(--x) * 2.5deg)) rotateX(calc(var(--y) * -2.5deg));
@@ -381,18 +328,6 @@
 }
 
 @media (hover: hover) {
-  .talk a:hover {
-    transform: scale(1.06) rotate(-6deg);
-  }
-
-  .talk a:hover::before {
-    transform: none;
-  }
-
-  .talk a:hover svg {
-    transform: translate(3px, -3px);
-  }
-
   .band [data-on]:hover {
     color: var(--brand);
     transform: translate(-50%, -54%) scale(1.1) rotate(-3deg);
@@ -414,10 +349,6 @@
     font-size: 2.95cqw;
   }
 
-  .heading {
-    font-size: 8.2cqw;
-  }
-
   .heading > span:last-child {
     margin-left: 12cqw;
     transform: translateX(calc((1 - var(--drawn)) * 5cqw));
@@ -431,7 +362,6 @@
 
   .verdict {
     grid-row: 2;
-    font-size: 10.5cqw;
   }
 
   .proof {
@@ -456,7 +386,6 @@
 
   .heading {
     grid-row: 2;
-    font-size: min(6.75cqw, (100cqw - 330px) / 10.3);
   }
 
   .heading > span:last-child {
@@ -485,7 +414,6 @@
     grid-row: 1;
     align-self: end;
     padding-top: 1.5cqw;
-    font-size: 7.9cqw;
   }
 
   .reason {

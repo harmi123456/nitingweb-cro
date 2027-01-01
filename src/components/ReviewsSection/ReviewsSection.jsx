@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import Button from '../Button/Button.jsx'
 import { useCountUp, useInView } from '../SpeedSection/hooks.js'
+import { glideTo } from './glideTo.js'
 import { counters, reviews } from './reviews.js'
 import { useScrollTint } from './useScrollTint.js'
 import styles from './ReviewsSection.module.css'
@@ -7,7 +9,7 @@ import styles from './ReviewsSection.module.css'
 const WIDE = '(min-width: 900px)'
 const READING_PACE = 26
 const HEADER_SPACE = 92
-const OPENING_TIME = 740
+const OPENING_TIME = 600
 const HALF = Math.floor(reviews.length / 2)
 
 const wrap = (index) => (index + reviews.length) % reviews.length
@@ -58,24 +60,17 @@ function Paragraph({ children }) {
 function Arrows({ onMove }) {
   return (
     <div className={styles.arrows} role="group" aria-label="Testimonials">
-      <button
-        type="button"
+      <Button
+        className={styles.previous}
+        size="round"
         aria-label="Previous testimonial"
         onClick={() => onMove(-1)}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M19 12H5M11 6l-6 6 6 6" />
-        </svg>
-      </button>
-      <button
-        type="button"
+      />
+      <Button
+        size="round"
         aria-label="Next testimonial"
         onClick={() => onMove(1)}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </button>
+      />
     </div>
   )
 }
@@ -129,42 +124,32 @@ export default function ReviewsSection() {
   const [stageRef, stageInView] = useInView()
   const wide = useSyncExternalStore(subscribe, isWide)
   const [active, setActive] = useState(0)
-  const [expanded, setExpanded] = useState([0])
+  const [collapsed, setCollapsed] = useState(false)
   const [touring, setTouring] = useState(true)
-  const [jump, setJump] = useState(null)
+  const [moved, setMoved] = useState(false)
+  const releaseRef = useRef(null)
 
-  useEffect(() => {
-    if (!jump || isWide()) return
-    const stage = stageRef.current
-    const names = [...stage.querySelectorAll('button')]
-    const offset = names
-      .slice(0, jump.index)
-      .reduce((total, name) => total + name.offsetHeight, 0)
-    const align = () => {
-      const top = stage.getBoundingClientRect().top + scrollY
-      scrollTo({ top: top + offset - HEADER_SPACE })
+  useEffect(() => () => releaseRef.current?.(), [])
+
+  const show = (index, top) => {
+    releaseRef.current?.()
+    if (!wide) {
+      const name = stageRef.current.querySelectorAll('button')[index]
+      releaseRef.current = glideTo(name, OPENING_TIME, top)
     }
-    align()
-    const timer = setTimeout(align, OPENING_TIME)
-    return () => clearTimeout(timer)
-  }, [jump, stageRef])
-
-  const select = (index) => {
     setTouring(false)
     setActive(index)
-    setExpanded((current) =>
-      current.includes(index)
-        ? current.filter((item) => item !== index)
-        : [...current, index],
-    )
+  }
+
+  const select = (index) => {
+    show(index)
+    setCollapsed(!wide && index === active && !collapsed)
   }
 
   const move = (step) => {
-    const index = wrap(active + step)
-    setTouring(false)
-    setActive(index)
-    setExpanded([index])
-    setJump({ index })
+    show(wrap(active + step), HEADER_SPACE)
+    setCollapsed(false)
+    setMoved(true)
   }
 
   return (
@@ -205,7 +190,7 @@ export default function ReviewsSection() {
             review={review}
             index={index}
             side={sideOf(index, active)}
-            open={wide ? index === active : expanded.includes(index)}
+            open={index === active && (wide || !collapsed)}
             running={wide && touring && stageInView && index === active}
             onSelect={() => select(index)}
             onFinish={() => setActive(wrap(index + 1))}
@@ -215,7 +200,7 @@ export default function ReviewsSection() {
 
       <Arrows onMove={move} />
       <span className={styles.status} role="status">
-        {jump &&
+        {moved &&
           `${reviews[active].name}, ${active + 1} of ${reviews.length}`}
       </span>
     </section>

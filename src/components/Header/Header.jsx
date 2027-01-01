@@ -1,17 +1,17 @@
 import { useEffect, useRef } from 'react'
 import logo from '../../../assets/nittingweb-logo-white.png'
 import partnerLogo from '../../../assets/Shopify-plus-partner-logo.png'
-import { CALL_URL, navigation } from './navigation.js'
-import {
-  CloseIcon,
-  MenuIcon,
-  RocketIcon,
-  SearchIcon,
-} from './icons.jsx'
+import Button from '../Button/Button.jsx'
+import { CALL_URL, linkTo, navigation } from './navigation.js'
+import { CloseIcon, MenuIcon, SearchIcon } from './icons.jsx'
 import MegaMenu from './MegaMenu.jsx'
 import MobileWork from './MobileWork.jsx'
+import NavLabel from './NavLabel.jsx'
 import SearchDialog from './SearchDialog.jsx'
+import { useActiveSection } from './useActiveSection.js'
 import styles from './Header.module.css'
+
+const WORK = '#our-work'
 
 function Logos() {
   return (
@@ -26,26 +26,15 @@ function Logos() {
   )
 }
 
-function CallButton({ className = '' }) {
-  return (
-    <a
-      href={CALL_URL}
-      target="_blank"
-      rel="noreferrer"
-      className={`${styles.call} ${className}`}
-    >
-      Schedule a call
-      <span className={styles.rocket}>
-        <RocketIcon />
-        <RocketIcon />
-      </span>
-    </a>
-  )
-}
+const sections = navigation
+  .map(({ href }) => href ?? WORK)
+  .filter((href) => href.startsWith('#'))
 
 export default function Header() {
   const menuRef = useRef(null)
   const searchRef = useRef(null)
+  const active = useActiveSection(sections)
+  const current = (href) => (href === active ? 'location' : undefined)
 
   useEffect(() => {
     const desktop = matchMedia('(min-width: 1024px)')
@@ -69,10 +58,16 @@ export default function Header() {
                 label={label}
                 items={children}
                 triggerClass={styles.item}
+                current={current(WORK)}
               />
             ) : (
-              <a key={label} href={href} className={styles.item}>
-                {label}
+              <a
+                key={label}
+                {...linkTo(href)}
+                className={styles.item}
+                aria-current={current(href)}
+              >
+                <NavLabel>{label}</NavLabel>
               </a>
             ),
           )}
@@ -88,7 +83,9 @@ export default function Header() {
             <SearchIcon />
             <span>Search</span>
           </button>
-          <CallButton className={styles.barCall} />
+          <Button href={CALL_URL} size="small" className={styles.barCall}>
+            Schedule a call
+          </Button>
           <button
             type="button"
             className={`${styles.iconButton} ${styles.hamburger}`}
@@ -122,13 +119,20 @@ export default function Header() {
                 onNavigate={closeMenu}
               />
             ) : (
-              <a key={label} href={href} onClick={closeMenu}>
+              <a
+                key={label}
+                {...linkTo(href)}
+                aria-current={current(href)}
+                onClick={closeMenu}
+              >
                 {label}
               </a>
             ),
           )}
         </nav>
-        <CallButton className={styles.menuCall} />
+        <div className={styles.menuCall}>
+          <Button href={CALL_URL}>Schedule a call</Button>
+        </div>
       </dialog>
 
       <SearchDialog ref={searchRef} />

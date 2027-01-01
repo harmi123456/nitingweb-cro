@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { destinations } from './navigation.js'
+import { destinations, linkTo } from './navigation.js'
 import { CloseIcon, SearchIcon } from './icons.jsx'
 import styles from './Header.module.css'
 
@@ -28,7 +28,8 @@ export default function SearchDialog({ ref }) {
           event.preventDefault()
           if (!results.length) return
           close()
-          window.location.assign(results[0].href)
+          const { href, target = '_self' } = linkTo(results[0].href)
+          window.open(href, target, target === '_blank' ? 'noreferrer' : '')
         }}
       >
         <SearchIcon />
@@ -53,7 +54,7 @@ export default function SearchDialog({ ref }) {
       <ul className={styles.results} role="list">
         {results.map(({ label, about, href }) => (
           <li key={label}>
-            <a href={href} onClick={close}>
+            <a {...linkTo(href)} onClick={close}>
               <span>{label}</span>
               <small>{about}</small>
             </a>

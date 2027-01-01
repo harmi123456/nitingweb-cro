@@ -1,3 +1,4 @@
+import Button from '../Button/Button.jsx'
 import { CALL_URL } from '../Header/navigation.js'
 import { useInView } from '../SpeedSection/hooks.js'
 import Dashboard from './Dashboard.jsx'
@@ -5,7 +6,7 @@ import { STEPS, TALL, WIDE, tallPath, widePath } from './thread.js'
 import { useThread } from './useThread.js'
 import styles from './ProcessSection.module.css'
 
-const GUESS = ["We don't", 'guess.']
+const GUESS = ["We Don't", 'Guess.']
 const SCATTER = [
   [-14, 30, -18],
   [22, -26, 14],
@@ -78,12 +79,7 @@ function Intro() {
             <span>Like what you see?</span>
             <strong>Let's talk about your store.</strong>
           </p>
-          <a href={CALL_URL} target="_blank" rel="noreferrer">
-            <span>Let's Talk</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 17 17 7M8.5 7H17v8.5" />
-            </svg>
-          </a>
+          <Button href={CALL_URL}>Let's Talk</Button>
         </div>
       </div>
     </div>
@@ -119,7 +115,7 @@ function Proof() {
           </span>
         ))}
         <span className={styles.test} aria-hidden="true">
-          We test.
+          We Test.
         </span>
       </h3>
       <div className={styles.reason}>

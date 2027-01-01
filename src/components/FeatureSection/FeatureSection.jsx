@@ -49,7 +49,8 @@ export default function FeatureSection() {
       <header className={styles.header}>
         <p className={styles.badge}>Best-in-class</p>
         <h2 id="feature-heading" className={styles.heading}>
-          Building eComs which actually convert!
+          Building <span className={styles.exact}>eComs</span> which actually
+          convert!
         </h2>
         <div className={styles.intro}>
           <p>We won’t stop working until you’re 100% satisfied!</p>

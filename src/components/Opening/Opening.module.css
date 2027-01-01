@@ -1,0 +1,35 @@
+.opening {
+  --light: #f4efec;
+
+  position: relative;
+  margin-top: -48px;
+  background: var(--light);
+}
+
+.opening::after {
+  --above: clamp(48px, 7svh, 76px);
+  --below: clamp(64px, 8vw, 120px);
+
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: calc(-1 * var(--below));
+  left: 0;
+  height: calc(var(--above) + var(--below));
+  background: linear-gradient(
+    rgb(244 239 236 / 0%),
+    rgb(244 239 236 / 55%) calc(var(--above) * 0.55),
+    rgb(244 239 236) var(--above),
+    rgb(244 239 236 / 62%) calc(var(--above) + var(--below) * 0.35),
+    rgb(244 239 236 / 20%) calc(var(--above) + var(--below) * 0.72),
+    rgb(244 239 236 / 0%)
+  );
+  content: '';
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .opening {
+    margin-top: -40px;
+  }
+}

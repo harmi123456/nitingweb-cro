@@ -90,7 +90,7 @@
   flex: none;
   width: 76px;
   height: 57px;
-  border-radius: 8px;
+  border-radius: var(--radius-s);
   object-fit: cover;
 }
 

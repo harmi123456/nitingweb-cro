@@ -11,8 +11,15 @@ const thumbs = { fashivly, glowxie, groomhere, notrace, pillar, snooze }
 export function toGroups(items) {
   const groups = new Map()
   items.forEach((item, index) => {
-    const { tone, small } = projects.find(({ id }) => id === item.id)
-    const entry = { ...item, index, tone, page: small, thumb: thumbs[item.id] }
+    const { tone, small, height } = projects.find(({ id }) => id === item.id)
+    const entry = {
+      ...item,
+      index,
+      tone,
+      height,
+      page: small,
+      thumb: thumbs[item.id],
+    }
     groups.set(item.group, [...(groups.get(item.group) ?? []), entry])
   })
   return [...groups].map(([title, entries]) => ({ title, entries }))

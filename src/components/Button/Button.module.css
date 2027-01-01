@@ -1,0 +1,191 @@
+@property --lit {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --press {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.button {
+  --height: 46px;
+  --night: #0b0709;
+  --rest-1: #140a12;
+  --rest-2: #4a1130;
+  --rest-3: #b50d30;
+  --rest-4: #ff5a5c;
+  --lit-1: #a80f3a;
+  --lit-2: #c60b2f;
+  --lit-3: #dc1a30;
+  --lit-4: #e9493f;
+  --edge: 255 255 255;
+  --flare: #ffb39f;
+  --glow: 255 62 74;
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.78em;
+  height: var(--height);
+  padding: 0 1.3em 0 1.2em;
+  border: 0;
+  border-radius: calc(var(--height) * 0.21);
+  background:
+    radial-gradient(
+      calc(78% + 50% * var(--lit)) calc(150% - 20% * var(--lit)) at
+        calc(18% + 36% * var(--lit)) calc(-10% - 12% * var(--lit)),
+      var(--night) calc(34% - 22% * var(--lit)),
+      transparent
+    ),
+    linear-gradient(
+      100deg,
+      color-mix(in oklab, var(--lit-1) calc(var(--lit) * 100%), var(--rest-1)),
+      color-mix(in oklab, var(--lit-2) calc(var(--lit) * 100%), var(--rest-2))
+        42%,
+      color-mix(in oklab, var(--lit-3) calc(var(--lit) * 100%), var(--rest-3))
+        74%,
+      color-mix(in oklab, var(--lit-4) calc(var(--lit) * 100%), var(--rest-4))
+    );
+  box-shadow:
+    0 0 12px rgb(var(--glow) / calc(var(--press) * 32%)),
+    0 0 44px 4px rgb(var(--glow) / calc(var(--press) * 42%));
+  color: #fff;
+  font-family: 'Inter Variable', Inter, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  isolation: isolate;
+  transition:
+    --lit 0.38s cubic-bezier(0.4, 0.1, 0.3, 1),
+    --press 0.3s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button::before,
+.button::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
+}
+
+.button::before {
+  z-index: -1;
+  background: radial-gradient(
+    75% 130% at 100% 100%,
+    var(--flare),
+    transparent
+  );
+  opacity: calc(var(--lit) * (1 - var(--lit)) * 2.8);
+}
+
+.button::after {
+  border: 1px solid rgb(var(--edge) / calc(20% + var(--press) * 32%));
+}
+
+.button svg {
+  flex: none;
+  width: 0.94em;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.small {
+  --height: 38px;
+
+  font-size: 0.9375rem;
+}
+
+.round {
+  --height: 48px;
+
+  justify-content: center;
+  width: var(--height);
+  padding: 0;
+  border-radius: 50%;
+}
+
+.round svg {
+  width: 18px;
+}
+
+.contrast {
+  --rest-3: #7c1030;
+  --rest-4: #ff9183;
+  --lit-1: #6d0c2b;
+  --lit-2: #8a0c2c;
+  --lit-3: #a8122f;
+  --lit-4: #d8433f;
+  --glow: 255 214 200;
+}
+
+.secondary {
+  --night: color-mix(in srgb, #0b0709 calc(var(--lit) * 100%), transparent);
+  --rest-1: color-mix(in srgb, currentColor 3%, transparent);
+  --rest-2: color-mix(in srgb, currentColor 6%, transparent);
+  --rest-3: color-mix(in srgb, currentColor 12%, transparent);
+  --rest-4: color-mix(in srgb, currentColor 30%, transparent);
+
+  color: inherit;
+}
+
+.secondary::after {
+  border-color: color-mix(
+    in srgb,
+    currentColor calc(24% + var(--press) * 30%),
+    transparent
+  );
+}
+
+.button:focus-visible,
+[data-button-host]:focus-visible .button,
+[data-active] .button {
+  --lit: 1;
+}
+
+.button:focus-visible,
+[data-button-host]:focus-visible .button {
+  --press: 1;
+
+  outline: 2px solid var(--ring, #ff4a62);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .button:hover,
+  [data-button-host]:hover .button {
+    --lit: 1;
+  }
+}
+
+.button:active,
+[data-button-host]:active .button {
+  --lit: 1;
+  --press: 1;
+}
+
+@media (hover: none) {
+  .small {
+    --height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

@@ -1,21 +1,52 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronIcon } from './icons.jsx'
 import { toGroups } from './workMenu.js'
+import NavLabel from './NavLabel.jsx'
+import { usePageScroll } from '../ProjectsSection/usePageScroll.js'
 import styles from './MegaMenu.module.css'
 
 const OPEN_DELAY = 70
 const CLOSE_DELAY = 220
 const STEPS = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
 
-export default function MegaMenu({ label, items, triggerClass }) {
+function Scene({ tone, page, height, active, playing }) {
+  const { frameRef, pageRef } = usePageScroll(playing)
+
+  return (
+    <div
+      className={styles.scene}
+      style={{ '--tone': tone }}
+      data-active={active || undefined}
+    >
+      <div ref={frameRef} className={styles.page}>
+        <img
+          ref={pageRef}
+          src={page}
+          width="900"
+          height={height}
+          alt=""
+          decoding="async"
+        />
+      </div>
+    </div>
+  )
+}
+
+export default function MegaMenu({ label, items, triggerClass, current }) {
   const [open, setOpen] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const [active, setActive] = useState(items[0].id)
+  const [hovered, setHovered] = useState(null)
   const rootRef = useRef(null)
   const buttonRef = useRef(null)
   const panelRef = useRef(null)
   const timer = useRef(0)
   const groups = useMemo(() => toGroups(items), [items])
+
+  const show = (id) => {
+    setActive(id)
+    setHovered(id)
+  }
 
   const toggle = (next, delay = 0) => {
     clearTimeout(timer.current)
@@ -76,11 +107,12 @@ export default function MegaMenu({ label, items, triggerClass }) {
         className={`${triggerClass} ${styles.trigger}`}
         aria-expanded={open}
         aria-controls="work-menu"
+        aria-current={current}
         onClick={(e) =>
           toggle(e.nativeEvent.pointerType === 'mouse' ? true : !open)
         }
       >
-        {label}
+        <NavLabel>{label}</NavLabel>
         <ChevronIcon />
       </button>
 
@@ -100,8 +132,10 @@ export default function MegaMenu({ label, items, triggerClass }) {
                     <a
                       href={href}
                       data-active={id === active || undefined}
-                      onPointerEnter={() => setActive(id)}
-                      onFocus={() => setActive(id)}
+                      onPointerEnter={() => show(id)}
+                      onPointerLeave={() => setHovered(null)}
+                      onFocus={() => show(id)}
+                      onBlur={() => setHovered(null)}
                       onClick={() => toggle(false)}
                     >
                       <span className={styles.name}>{name}</span>
@@ -114,21 +148,24 @@ export default function MegaMenu({ label, items, triggerClass }) {
           ))}
         </div>
 
-        <div className={styles.preview} aria-hidden="true">
+        <div
+          className={styles.preview}
+          aria-hidden="true"
+          onPointerEnter={() => setHovered(active)}
+          onPointerLeave={() => setHovered(null)}
+        >
           {loaded &&
             groups
               .flatMap(({ entries }) => entries)
-              .map(({ id, tone, page }) => (
-                <div
+              .map(({ id, tone, page, height }) => (
+                <Scene
                   key={id}
-                  className={styles.scene}
-                  style={{ '--tone': tone }}
-                  data-active={id === active || undefined}
-                >
-                  <div className={styles.page}>
-                    <img src={page} alt="" decoding="async" />
-                  </div>
-                </div>
+                  tone={tone}
+                  page={page}
+                  height={height}
+                  active={id === active}
+                  playing={open && id === hovered}
+                />
               ))}
         </div>
       </div>

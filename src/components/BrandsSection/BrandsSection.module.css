@@ -28,11 +28,9 @@
 .heading {
   flex-basis: 100%;
   margin: 0 0 clamp(12px, 2vw, 16px);
-  font-family: 'DM Sans Variable', 'DM Sans', sans-serif;
-  font-size: clamp(2.25rem, 1.25rem + 3.4vw, 4.25rem);
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.05em;
+  font: var(--headline);
+  letter-spacing: var(--headline-tracking);
+  text-transform: capitalize;
   text-align: center;
 }
 

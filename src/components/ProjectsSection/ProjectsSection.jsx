@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import Button from '../Button/Button.jsx'
 import { CALL_URL } from '../Header/navigation.js'
 import { useInView } from '../SpeedSection/hooks.js'
 import { projects } from './projects.js'
@@ -97,6 +98,7 @@ export default function ProjectsSection() {
             href={CALL_URL}
             target="_blank"
             rel="noreferrer"
+            data-button-host
           >
             <span className={styles.message}>
               <span className={styles.question}>Like what you see?</span>{' '}
@@ -104,10 +106,7 @@ export default function ProjectsSection() {
                 Let's talk about your store.
               </span>
             </span>{' '}
-            <span className={styles.button}>
-              Let's Talk
-              <Arrow />
-            </span>
+            <Button variant="contrast">Let's Talk</Button>
           </a>
         </header>
 
