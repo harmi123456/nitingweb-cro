@@ -1,4 +1,5 @@
 import Button from '../Button/Button.jsx'
+import Heading from '../Heading/Heading.jsx'
 import { CALL_URL } from '../Header/navigation.js'
 import { useInView } from '../SpeedSection/hooks.js'
 import Dashboard from './Dashboard.jsx'
@@ -6,29 +7,7 @@ import { STEPS, TALL, WIDE, tallPath, widePath } from './thread.js'
 import { useThread } from './useThread.js'
 import styles from './ProcessSection.module.css'
 
-const GUESS = ["We Don't", 'Guess.']
-const SCATTER = [
-  [-14, 30, -18],
-  [22, -26, 14],
-  [0, 0, 0],
-  [-30, 18, 24],
-  [16, 38, -12],
-  [-8, -34, 20],
-  [26, 12, -28],
-  [10, -20, 16],
-]
-
 const percent = (value, total) => `${((value / total) * 100).toFixed(2)}%`
-
-function Rising({ children, delay = 0 }) {
-  return children.split(' ').map((word, i) => (
-    <span key={i}>
-      <span className={styles.mask} style={{ '--i': i + delay }}>
-        <span>{word}</span>
-      </span>{' '}
-    </span>
-  ))
-}
 
 function Thread({ id, path, size, className }) {
   return (
@@ -61,14 +40,9 @@ function Intro() {
   return (
     <div ref={ref} className={styles.intro} data-in={inView || undefined}>
       <p className={styles.badge}>Our CRO Process</p>
-      <h2 id="process-heading" className={styles.heading}>
-        <span>
-          <Rising>We build for conversion</Rising>
-        </span>
-        <span>
-          <Rising delay={3}>Not just for looks.</Rising>
-        </span>
-      </h2>
+      <Heading id="process-heading" className={styles.heading}>
+        <span>We build for conversion</span> <span>Not just for looks.</span>
+      </Heading>
       <div className={styles.aside}>
         <p>
           Every custom build is engineered around speed, checkout flow, and
@@ -88,36 +62,14 @@ function Intro() {
 
 function Proof() {
   const [ref, inView] = useInView()
-  let index = 0
 
   return (
     <div ref={ref} className={styles.proof} data-in={inView || undefined}>
-      <h3 className={styles.verdict}>
-        <span className={styles.srOnly}>We don't guess. We test.</span>
-        {GUESS.map((line) => (
-          <span key={line} className={styles.line} aria-hidden="true">
-            {[...line].map((letter, i) => {
-              const [x, y, turn] = SCATTER[index % SCATTER.length]
-              return (
-                <span
-                  key={i}
-                  style={{
-                    '--i': index++,
-                    '--dx': `${x}px`,
-                    '--dy': `${y}px`,
-                    '--turn': `${turn}deg`,
-                  }}
-                >
-                  {letter}
-                </span>
-              )
-            })}
-          </span>
-        ))}
-        <span className={styles.test} aria-hidden="true">
-          We Test.
-        </span>
-      </h3>
+      <Heading as="h3" className={styles.verdict}>
+        <span className={styles.line}>We Don't</span>{' '}
+        <span className={styles.line}>Guess.</span>{' '}
+        <span className={styles.test}>We Test.</span>
+      </Heading>
       <div className={styles.reason}>
         <p>Every optimization starts with your customers and your data.</p>
         <p>

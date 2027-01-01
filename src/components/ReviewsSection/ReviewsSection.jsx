@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Button from '../Button/Button.jsx'
+import Heading from '../Heading/Heading.jsx'
 import { press } from '../Button/press.js'
 import { useCountUp, useInView } from '../SpeedSection/hooks.js'
 import { glideTo } from './glideTo.js'
@@ -169,14 +170,9 @@ export default function ReviewsSection() {
         className={styles.intro}
         data-in={introInView || undefined}
       >
-        <h2 id="reviews-heading">
-          <span>
-            <span>Brands love us,</span>
-          </span>{' '}
-          <span>
-            <span>find out why below.</span>
-          </span>
-        </h2>
+        <Heading id="reviews-heading">
+          <span>Brands love us,</span> <span>find out why below.</span>
+        </Heading>
         <div className={styles.counters}>
           {counters.map((counter) => (
             <Counter key={counter.label} {...counter} active={introInView} />

@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { useCountUp, useInView } from '../SpeedSection/hooks.js'
+import Words from '../Heading/Words.jsx'
 import Loop from './Loop.jsx'
 import { rows } from './brands.js'
 import { usePicks } from './usePicks.js'
@@ -13,8 +14,7 @@ export default function BrandsSection() {
   const [ref, inView] = useInView()
   const [headingRef, headingInView] = useInView()
   const numberRef = useRef(null)
-  const [paused, setPaused] = useState(false)
-  const picked = usePicks(ref, COUNT, headingInView && !paused)
+  const picked = usePicks(ref, COUNT, headingInView)
 
   useProximity(ref, 'li')
   useCountUp(headingInView, 230, 1600, (value) => {
@@ -33,16 +33,21 @@ export default function BrandsSection() {
         id="brands-heading"
         className={styles.heading}
         data-in={headingInView || undefined}
+        data-words-in={headingInView || undefined}
       >
-        <span className={styles.srOnly}>230+ </span>
-        <span className={styles.count} aria-hidden="true">
-          <span ref={numberRef}>0</span>+
-        </span>{' '}
-        Brands chose{' '}
-        <span className={styles.name}>
-          NittingWeb
-          <Loop width={600} height={150} className={styles.nameLoop} />
-        </span>
+        <Words>
+          <span className={styles.srOnly} data-still>
+            230+{' '}
+          </span>
+          <span className={styles.count} aria-hidden="true" data-whole>
+            <span ref={numberRef}>0</span>+
+          </span>{' '}
+          Brands chose{' '}
+          <span className={styles.name}>
+            NittingWeb
+            <Loop width={600} height={150} className={styles.nameLoop} />
+          </span>
+        </Words>
       </h2>
 
       {rows.map((brands, r) => (
@@ -65,21 +70,6 @@ export default function BrandsSection() {
           ))}
         </ul>
       ))}
-
-      <button
-        type="button"
-        className={styles.toggle}
-        onClick={() => setPaused((value) => !value)}
-        aria-label={paused ? 'Play logo animation' : 'Pause logo animation'}
-      >
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          {paused ? (
-            <path d="M8 5.5v13l10.5-6.5z" />
-          ) : (
-            <path d="M7.5 6h3v12h-3zM13.5 6h3v12h-3z" />
-          )}
-        </svg>
-      </button>
     </section>
   )
 }

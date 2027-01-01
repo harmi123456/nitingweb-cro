@@ -85,11 +85,10 @@
 }
 
 .arrows {
-  position: absolute;
-  top: -4px;
-  right: var(--page-inset);
   display: flex;
+  align-self: flex-end;
   gap: 8px;
+  margin: 12px 0 -28px;
 }
 
 .arrows button {
@@ -242,22 +241,12 @@
   }
 }
 
-@media (max-width: 359px) {
-  .arrows {
-    top: -1px;
-    right: 6px;
-    gap: 4px;
-  }
-
-  .arrows button {
-    --height: 38px;
-  }
-}
-
 @media (min-width: 900px) {
   .arrows {
-    top: auto;
+    position: absolute;
+    right: var(--page-inset);
     bottom: 0;
+    margin: 0;
   }
 
   .arrows button {

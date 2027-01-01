@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Button from '../Button/Button.jsx'
 import { CALL_URL } from '../Header/navigation.js'
+import Heading from '../Heading/Heading.jsx'
 import { usePageScroll } from '../ProjectsSection/usePageScroll.js'
 import { groups, projects } from './showcase.js'
 import { useDarkStage } from './useDarkStage.js'
@@ -100,13 +101,17 @@ export default function ShowcaseSection() {
         {groups.map(({ title, projects: items }) => (
           <div key={title[0]}>
             <div className={styles.head} data-watch>
-              <h3 className={styles.heading}>
+              <Heading as="h3" className={styles.heading}>
                 {title[0]}
                 <br />
                 {title[1]}
-                <span aria-hidden="true">{items.length}</span>
-              </h3>
-              <Button href={CALL_URL}>Let's Talk</Button>
+                <span className={styles.count} aria-hidden="true" data-whole>
+                  {items.length}
+                </span>
+              </Heading>
+              <div className={styles.talk}>
+                <Button href={CALL_URL}>Let's Talk</Button>
+              </div>
             </div>
             <ul className={styles.tiles}>
               {items.map((project) => (

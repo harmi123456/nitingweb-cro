@@ -68,27 +68,8 @@
   transition: clip-path 1.1s 0.7s var(--ease);
 }
 
-[data-in] .stitched::after {
+[data-words-in] .stitched::after {
   clip-path: inset(0);
-}
-
-.mask {
-  display: inline-block;
-  margin: -0.08em -0.06em -0.2em;
-  padding: 0.08em 0.06em 0.2em;
-  overflow: hidden;
-  vertical-align: top;
-}
-
-.mask > span {
-  display: inline-block;
-  transform: translateY(125%) rotate(8deg);
-  transform-origin: 0 100%;
-  transition: transform 1.1s calc(var(--i) * 65ms) var(--ease);
-}
-
-[data-in] .mask > span {
-  transform: none;
 }
 
 .talk {
@@ -256,7 +237,6 @@
     clip-path: none;
   }
 
-  .mask > span,
   .trust,
   .invite p,
   .benefits li {

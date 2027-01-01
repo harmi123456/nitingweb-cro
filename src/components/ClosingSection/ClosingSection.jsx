@@ -1,4 +1,5 @@
 import badge from '../../../assets/shopify-plus-badge.webp'
+import Heading from '../Heading/Heading.jsx'
 import { useInView } from '../SpeedSection/hooks.js'
 import { useProgress } from './useProgress.js'
 import styles from './ClosingSection.module.css'
@@ -18,19 +19,8 @@ const benefits = [
   },
 ]
 
-function Rising({ children, delay = 0 }) {
-  return children.split(' ').map((word, i) => (
-    <span key={i}>
-      <span className={styles.mask} style={{ '--i': i + delay }}>
-        <span>{word}</span>
-      </span>{' '}
-    </span>
-  ))
-}
-
 export default function ClosingSection({ children }) {
   const sectionRef = useProgress()
-  const [promiseRef, promiseInView] = useInView()
   const [talkRef, talkInView] = useInView()
 
   return (
@@ -39,22 +29,12 @@ export default function ClosingSection({ children }) {
       className={styles.section}
       aria-labelledby="closing-heading"
     >
-      <h2
-        ref={promiseRef}
-        id="closing-heading"
-        className={styles.promise}
-        data-in={promiseInView || undefined}
-      >
+      <Heading id="closing-heading" className={styles.promise}>
+        <span>Your store converts better,</span>{' '}
         <span>
-          <Rising>Your store converts better,</Rising>
+          or we <span className={styles.stitched}>keep working!</span>
         </span>
-        <span>
-          <Rising delay={3}>or we</Rising>
-          <span className={styles.stitched}>
-            <Rising delay={5}>keep working!</Rising>
-          </span>
-        </span>
-      </h2>
+      </Heading>
 
       <div
         ref={talkRef}
@@ -72,9 +52,7 @@ export default function ClosingSection({ children }) {
           <p>Join 230+ brands which already trust NittingWeb.</p>
         </div>
         <div className={styles.invite}>
-          <h2>
-            <Rising>Let's find what's holding your store back.</Rising>
-          </h2>
+          <Heading>Let's find what's holding your store back.</Heading>
           <p>
             Whether you need a better Shopify build, faster experimentation or
             an ongoing CRO partner, let's talk about where the biggest

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Button from '../Button/Button.jsx'
+import Heading from '../Heading/Heading.jsx'
 import { trackPointer } from '../SpeedSection/hooks.js'
 import { services } from './services.jsx'
 import { useServicesScroll } from './useServicesScroll.js'
@@ -86,7 +87,9 @@ export default function ServicesSection() {
     >
       <header className={styles.header} data-reveal>
         <p>Our services</p>
-        <h2 id="services-heading">Everything your store needs to convert</h2>
+        <Heading id="services-heading">
+          Everything your store needs to convert
+        </Heading>
       </header>
       <ul
         role="list"

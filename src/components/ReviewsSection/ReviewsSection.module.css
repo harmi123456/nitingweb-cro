@@ -40,26 +40,10 @@
   display: block;
   margin: -0.08em -0.06em -0.2em;
   padding: 0.08em 0.06em 0.2em;
-  overflow: hidden;
 }
 
 .intro h2 > span:first-child {
   color: var(--quiet);
-}
-
-.intro h2 > span > span {
-  display: block;
-  transform: translateY(125%) rotate(4deg);
-  transform-origin: 0 100%;
-  transition: transform 1.1s var(--ease);
-}
-
-.intro h2 > span:last-child > span {
-  transition-delay: 0.12s;
-}
-
-.intro[data-in] h2 > span > span {
-  transform: none;
 }
 
 .counters {
@@ -570,7 +554,6 @@
     transition: none !important;
   }
 
-  .intro h2 > span > span,
   .review,
   .review button {
     opacity: 1 !important;

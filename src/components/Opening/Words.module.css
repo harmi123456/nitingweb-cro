@@ -2,8 +2,11 @@
   display: block;
 }
 
-.word {
+:where(.word) {
   display: inline-block;
+}
+
+.word {
   opacity: 0;
   filter: blur(8px);
   transform: translateY(0.55em);
@@ -14,7 +17,7 @@
   transition-delay: calc(var(--words-delay, 0ms) + var(--word) * 110ms);
 }
 
-[data-in] .word {
+[data-words-in] .word {
   opacity: 1;
   filter: none;
   transform: none;

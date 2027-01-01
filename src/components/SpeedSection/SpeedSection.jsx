@@ -2,6 +2,8 @@ import fashivly from '../../../assets/stores/fashivly-mobile.webp'
 import glowxie from '../../../assets/stores/glowxie-mobile.webp'
 import groomhere from '../../../assets/stores/groomhere-desktop.webp'
 import notrace from '../../../assets/stores/notrace-desktop.webp'
+import Heading from '../Heading/Heading.jsx'
+import Words from '../Heading/Words.jsx'
 import CodeDiet from './CodeDiet.jsx'
 import Gauge from './Gauge.jsx'
 import { trackPointer, useInView } from './hooks.js'
@@ -19,14 +21,9 @@ function SpeedPanel() {
   return (
     <article ref={ref} className={styles.speed} data-in={inView || undefined}>
       <div className={styles.intro}>
-        <h3 id="speed-heading" className={styles.heading}>
-          <span className={styles.mask}>
-            <span>Optimized</span>
-          </span>{' '}
-          <span className={styles.mask}>
-            <span>for fast loading.</span>
-          </span>
-        </h3>
+        <Heading as="h3" id="speed-heading" className={styles.heading}>
+          <span>Optimized</span> <span>for fast loading.</span>
+        </Heading>
         <p>
           Lean code. Fewer unnecessary scripts. No bloated builds. We engineer
           Shopify stores to stay fast as they scale.
@@ -62,10 +59,10 @@ function RevenuePanel() {
           ))}
         </div>
       </div>
-      <h3>
+      <Heading as="h3">
         <strong>$50M+/mo</strong> in combined revenue across brands we actively
         support.
-      </h3>
+      </Heading>
     </article>
   )
 }
@@ -80,7 +77,9 @@ function NowPanel() {
       {...trackPointer}
     >
       <p className={styles.badge}>NO "3-5 business days" approach</p>
-      <h3>No waiting around.</h3>
+      <h3 data-words-in={inView || undefined}>
+        <Words>No waiting around.</Words>
+      </h3>
       <p>
         Fast-moving brands need a development team that moves just as fast!
       </p>

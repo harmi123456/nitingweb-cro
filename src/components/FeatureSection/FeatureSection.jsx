@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import Button from '../Button/Button.jsx'
 import { press } from '../Button/press.js'
+import Heading from '../Heading/Heading.jsx'
 import { features } from './features.jsx'
 import { useDrift } from './useDrift.js'
 import { useGlide } from './useGlide.js'
@@ -56,10 +57,10 @@ export default function FeatureSection() {
     <section className={styles.section} aria-labelledby="feature-heading">
       <header className={styles.header}>
         <p className={styles.badge}>Best-in-class</p>
-        <h2 id="feature-heading" className={styles.heading}>
+        <Heading id="feature-heading" className={styles.heading}>
           Building <span className={styles.exact}>eComs</span> which actually
           convert!
-        </h2>
+        </Heading>
         <div className={styles.intro}>
           <p>We won’t stop working until you’re 100% satisfied!</p>
           <p>

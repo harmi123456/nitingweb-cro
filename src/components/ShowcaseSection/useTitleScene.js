@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 
 const LETTER = { start: 0.4, gap: 0.065, length: 0.4, rise: 0.8 }
 const PILL = { start: 0.95, gap: 0.08, length: 0.7, from: 0.68, to: -0.72 }
+const BLUR = 14
 const SMOOTHING = 0.14
 
 const clamp = (value) => Math.min(1, Math.max(0, value))
@@ -32,6 +33,9 @@ export function useTitleScene() {
         )
         const offset = (1 - easeOut(progress)) * LETTER.rise * view
         letter.style.transform = `translate3d(0, ${offset}px, 0)`
+        letter.style.opacity = progress
+        letter.style.filter =
+          progress < 1 ? `blur(${((1 - progress) * BLUR).toFixed(2)}px)` : 'none'
       })
 
       pills.forEach((pill, i) => {

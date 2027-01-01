@@ -36,7 +36,7 @@ export default function Intro({ ready, onReady }) {
         />
       </picture>
       <div className={styles.copy}>
-        <h1 id="opening-heading">
+        <h1 id="opening-heading" data-words-in={ready || undefined}>
           <Words
             lines={[
               'Blazing-Fast, High converting stores',

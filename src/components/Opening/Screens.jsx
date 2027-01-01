@@ -17,7 +17,7 @@ export default function Screens() {
       <div className={styles.stage}>
         <div className={styles.content}>
           <p className={styles.eyebrow}>Fully bespoke, custom code</p>
-          <h2 id="screens-heading">
+          <h2 id="screens-heading" data-words-in={inView || undefined}>
             <Words lines={['Mobile first.', 'Fully Custom.']} />
           </h2>
           <p className={styles.text}>

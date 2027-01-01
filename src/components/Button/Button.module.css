@@ -152,8 +152,7 @@
 }
 
 .button:focus-visible,
-[data-button-host]:focus-visible .button,
-[data-active] .button {
+[data-button-host]:focus-visible .button {
   --lit: 1;
 }
 
@@ -163,6 +162,12 @@
 
   outline: 2px solid var(--ring, #ff4a62);
   outline-offset: 3px;
+}
+
+@media (hover: hover) and (min-width: 640px) {
+  [data-active] .button {
+    --lit: 1;
+  }
 }
 
 @media (hover: hover) {

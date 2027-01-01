@@ -160,6 +160,10 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
+}
+
+.talk {
+  flex: none;
   opacity: 0;
   filter: blur(10px);
   transition:
@@ -167,7 +171,7 @@
     filter 0.9s ease-out;
 }
 
-.head[data-visible] {
+.head[data-visible] .talk {
   opacity: 1;
   filter: none;
 }
@@ -178,7 +182,7 @@
   text-transform: capitalize;
 }
 
-.heading span {
+.count {
   display: inline-grid;
   place-items: center;
   min-width: 1.9em;
@@ -393,7 +397,7 @@
 }
 
 @media (max-width: 359px) {
-  .heading span {
+  .count {
     display: none;
   }
 }
@@ -466,7 +470,7 @@
     margin-top: 0;
   }
 
-  .head {
+  .talk {
     opacity: 1;
     filter: none;
     transition: none;
