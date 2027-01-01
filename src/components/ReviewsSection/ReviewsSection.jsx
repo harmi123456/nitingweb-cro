@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
 import Button from '../Button/Button.jsx'
 import Heading from '../Heading/Heading.jsx'
 import { press } from '../Button/press.js'
 import { useCountUp, useInView } from '../SpeedSection/hooks.js'
-import { glideTo } from './glideTo.js'
 import { counters, reviews } from './reviews.js'
+import { slideOpen } from './slideOpen.js'
 import { useScrollTint } from './useScrollTint.js'
 import styles from './ReviewsSection.module.css'
 
 const WIDE = '(min-width: 900px)'
 const READING_PACE = 26
-const HEADER_SPACE = 92
-const OPENING_TIME = 600
 const HALF = Math.floor(reviews.length / 2)
 
 const wrap = (index) => (index + reviews.length) % reviews.length
@@ -138,24 +137,27 @@ export default function ReviewsSection() {
 
   useEffect(() => () => releaseRef.current?.(), [])
 
-  const show = (index, top) => {
-    releaseRef.current?.()
-    if (!wide) {
-      const name = stageRef.current.querySelectorAll('button')[index]
-      releaseRef.current = glideTo(name, OPENING_TIME, top)
+  const show = (index, { closing = false, pinned = false } = {}) => {
+    const apply = () => {
+      setTouring(false)
+      setActive(index)
+      setCollapsed(closing)
     }
-    setTouring(false)
-    setActive(index)
+    if (wide) return apply()
+    releaseRef.current = slideOpen({
+      stage: stageRef.current,
+      index,
+      apply: () => flushSync(apply),
+      pinned,
+      stop: releaseRef.current,
+    })
   }
 
-  const select = (index) => {
-    show(index)
-    setCollapsed(!wide && index === active && !collapsed)
-  }
+  const select = (index) =>
+    show(index, { closing: !wide && index === active && !collapsed })
 
   const move = (step) => {
-    show(wrap(active + step), HEADER_SPACE)
-    setCollapsed(false)
+    show(wrap(active + step), { pinned: true })
     setMoved(true)
   }
 
