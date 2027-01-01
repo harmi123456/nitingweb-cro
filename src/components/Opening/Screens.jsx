@@ -28,11 +28,13 @@ export default function Screens() {
             <Button href="#features">Learn more</Button>
           </div>
           <div className={styles.row} data-row>
-            {stores.map(({ id, name, screen }) => (
+            {stores.map(({ id, name, screen, screenSet }) => (
               <img
                 key={id}
                 className={styles.card}
                 src={screen}
+                srcSet={screenSet}
+                sizes="(min-width: 760px) clamp(230px, 22vw, 360px), 264px"
                 width="600"
                 height="1298"
                 draggable="false"

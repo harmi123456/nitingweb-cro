@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import photo from '../../../assets/opening/photo.webp'
 import photoSmall from '../../../assets/opening/photo-small.webp'
+import { srcSet } from '../../srcSet.js'
 import Button from '../Button/Button.jsx'
 import { CALL_URL } from '../Header/navigation.js'
 import Words from './Words.jsx'
@@ -25,10 +26,16 @@ export default function Intro({ ready, onReady }) {
       data-in={ready || undefined}
     >
       <picture className={styles.photo} data-photo>
-        <source media="(max-width: 699px)" srcSet={photoSmall} />
+        <source
+          media="(max-width: 699px)"
+          srcSet={srcSet('opening/photo-small', photoSmall, 900)}
+          sizes="max(100vw, 50vh)"
+        />
         <img
           ref={photoRef}
           src={photo}
+          srcSet={srcSet('opening/photo', photo, 1920)}
+          sizes="max(100vw, 150vh)"
           width="1920"
           height="1280"
           alt="Athlete with Pillar Performance products on a running track"

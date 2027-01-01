@@ -7,6 +7,7 @@ import { CloseIcon, MenuIcon, SearchIcon } from './icons.jsx'
 import MegaMenu from './MegaMenu.jsx'
 import MobileWork from './MobileWork.jsx'
 import NavLabel from './NavLabel.jsx'
+import { srcSet } from '../../srcSet.js'
 import SearchDialog from './SearchDialog.jsx'
 import { useActiveSection } from './useActiveSection.js'
 import styles from './Header.module.css'
@@ -20,7 +21,12 @@ function Logos() {
         <img src={logo} width="236" height="164" alt="NittingWeb home" />
       </a>
       <span className={styles.partner}>
-        <img src={partnerLogo} alt="Shopify Plus Partner" />
+        <img
+          src={partnerLogo}
+          srcSet={srcSet('partner-logo/partner-logo', partnerLogo, 597)}
+          sizes="153px"
+          alt="Shopify Plus Partner"
+        />
       </span>
     </span>
   )

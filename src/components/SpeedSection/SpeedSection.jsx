@@ -2,6 +2,7 @@ import fashivly from '../../../assets/stores/fashivly-mobile.webp'
 import glowxie from '../../../assets/stores/glowxie-mobile.webp'
 import groomhere from '../../../assets/stores/groomhere-desktop.webp'
 import notrace from '../../../assets/stores/notrace-desktop.webp'
+import { srcSet } from '../../srcSet.js'
 import Heading from '../Heading/Heading.jsx'
 import Words from '../Heading/Words.jsx'
 import CodeDiet from './CodeDiet.jsx'
@@ -9,11 +10,42 @@ import Gauge from './Gauge.jsx'
 import { trackPointer, useInView } from './hooks.js'
 import styles from './SpeedSection.module.css'
 
+const DESKTOP_SIZES = '(min-width: 900px) min(39vw, 620px), 67vw'
+const PHONE_SIZES = '(min-width: 900px) min(13vw, 206px), 22vw'
+
 const STORES = [
-  { name: 'Groomhere', src: groomhere, width: 1500, height: 857 },
-  { name: 'NoTrace', src: notrace, width: 1500, height: 855 },
-  { name: 'Fashivly', src: fashivly, width: 360, height: 800 },
-  { name: 'Glowxie', src: glowxie, width: 360, height: 810 },
+  {
+    name: 'Groomhere',
+    file: 'groomhere-desktop',
+    src: groomhere,
+    width: 1500,
+    height: 857,
+    sizes: DESKTOP_SIZES,
+  },
+  {
+    name: 'NoTrace',
+    file: 'notrace-desktop',
+    src: notrace,
+    width: 1500,
+    height: 855,
+    sizes: DESKTOP_SIZES,
+  },
+  {
+    name: 'Fashivly',
+    file: 'fashivly-mobile',
+    src: fashivly,
+    width: 360,
+    height: 800,
+    sizes: PHONE_SIZES,
+  },
+  {
+    name: 'Glowxie',
+    file: 'glowxie-mobile',
+    src: glowxie,
+    width: 360,
+    height: 810,
+    sizes: PHONE_SIZES,
+  },
 ]
 
 function SpeedPanel() {
@@ -46,11 +78,13 @@ function RevenuePanel() {
     >
       <div className={styles.devices}>
         <div className={styles.collage}>
-          {STORES.map(({ name, src, width, height }) => (
+          {STORES.map(({ name, file, src, width, height, sizes }) => (
             <img
               key={name}
               className={styles[name.toLowerCase()]}
               src={src}
+              srcSet={srcSet(`stores/${file}`, src, width)}
+              sizes={sizes}
               width={width}
               height={height}
               alt={`${name} online store`}
