@@ -1,15 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 
 const SPEED = 32
 const RESUME_DELAY = 2000
 const START_DELAY = 1200
 
-export function useDrift(scrollerRef, listRef, setSize, paused) {
-  const pausedRef = useRef(paused)
-  useEffect(() => {
-    pausedRef.current = paused
-  }, [paused])
-
+export function useDrift(scrollerRef, listRef, setSize) {
   useEffect(() => {
     const scroller = scrollerRef.current
     const list = listRef.current
@@ -37,7 +32,7 @@ export function useDrift(scrollerRef, listRef, setSize, paused) {
         resumeAt = now + RESUME_DELAY
         return
       }
-      if (pausedRef.current || held || now < resumeAt || loopWidth <= 0) return
+      if (held || now < resumeAt || loopWidth <= 0) return
 
       position += (SPEED * elapsed) / 1000
       if (position >= loopWidth) position %= loopWidth

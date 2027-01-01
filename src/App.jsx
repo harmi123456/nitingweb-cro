@@ -42,10 +42,11 @@ export default function App() {
           <ReviewsSection />
         </div>
         <div id="contact">
-          <ClosingSection />
+          <ClosingSection>
+            <Footer />
+          </ClosingSection>
         </div>
       </main>
-      <Footer />
     </>
   )
 }

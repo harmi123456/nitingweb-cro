@@ -2,9 +2,8 @@
   --muted: rgb(255 255 255 / 66%);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  padding: 0 var(--page-inset) var(--page-gutter);
+  margin-top: clamp(40px, 4vw, 64px);
   overflow: clip;
-  background: #d90a2c;
   color: #fff;
   font-family: 'Inter Variable', Inter, sans-serif;
   font-size: 1rem;
@@ -23,7 +22,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.footer a:focus-visible {
+.footer :is(a, button):focus-visible {
   border-radius: var(--radius-s);
   outline: 2px solid #fff;
   outline-offset: 4px;
@@ -33,8 +32,9 @@
   padding: clamp(28px, 4vw, 64px) clamp(20px, 4vw, 64px)
     clamp(12px, 1.6vw, 24px);
   overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
   border-radius: var(--radius-l);
-  background: #121014;
+  background: var(--menu-surface);
   transform: translateY(72px) scale(0.97);
   transform-origin: 50% 0;
   transition: transform 1.2s var(--ease);
@@ -139,7 +139,7 @@
   font-size: 0.9375rem;
 }
 
-.base .link {
+.base :is(.link, p:last-child) {
   color: #fff;
 }
 
@@ -199,6 +199,90 @@
 
   .brand a:hover img {
     transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 639px) {
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .collapsible {
+    border-bottom: 1px solid rgb(255 255 255 / 14%);
+  }
+
+  .collapsible:first-child {
+    border-top: 1px solid rgb(255 255 255 / 14%);
+  }
+
+  .collapsible h2 {
+    padding: 0;
+  }
+
+  .collapsible button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .collapsible svg {
+    width: 22px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .collapsible[data-open] svg {
+    transform: rotate(180deg);
+  }
+
+  .collapsible .links {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.45s var(--ease),
+      opacity 0.3s,
+      visibility 0.45s;
+  }
+
+  .collapsible[data-open] .links {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .collapsible ul {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .collapsible li:last-child {
+    padding-bottom: 12px;
+  }
+
+  .collapsible .link {
+    display: block;
+    padding-block: 8px;
+  }
+
+  .collapsible + div:not(.collapsible) {
+    padding-top: 22px;
   }
 }
 

@@ -14,8 +14,7 @@
 }
 
 .badge,
-.card,
-.toggle {
+.card {
   border: 1px solid rgb(255 255 255 / 0.85);
   background: linear-gradient(
     145deg,
@@ -85,33 +84,20 @@
   margin-top: 6px;
 }
 
-.toggle {
+.arrows {
   position: absolute;
   top: -4px;
   right: var(--page-inset);
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 50%;
-  color: var(--ink);
-  cursor: pointer;
-  transition: color 0.2s;
+  display: flex;
+  gap: 8px;
 }
 
-.toggle:hover {
-  color: var(--brand);
+.arrows button {
+  --height: 44px;
 }
 
-.toggle svg {
-  width: 18px;
-  height: 18px;
-}
-
-.toggle:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 3px;
+.arrows .previous {
+  scale: -1 1;
 }
 
 .stage {
@@ -256,18 +242,30 @@
   }
 }
 
+@media (max-width: 359px) {
+  .arrows {
+    top: -1px;
+    right: 6px;
+    gap: 4px;
+  }
+
+  .arrows button {
+    --height: 38px;
+  }
+}
+
 @media (min-width: 900px) {
-  .toggle {
+  .arrows {
     top: auto;
     bottom: 0;
+  }
+
+  .arrows button {
+    --height: 48px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .toggle {
-    display: none;
-  }
-
   .card,
   .card::before,
   .title,

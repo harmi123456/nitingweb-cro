@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Button from '../Button/Button.jsx'
+import { press } from '../Button/press.js'
 import { useCountUp, useInView } from '../SpeedSection/hooks.js'
 import { glideTo } from './glideTo.js'
 import { counters, reviews } from './reviews.js'
@@ -58,18 +59,23 @@ function Paragraph({ children }) {
 }
 
 function Arrows({ onMove }) {
+  const handle = (step) => (event) => {
+    press(event.currentTarget)
+    onMove(step)
+  }
+
   return (
     <div className={styles.arrows} role="group" aria-label="Testimonials">
       <Button
         className={styles.previous}
         size="round"
         aria-label="Previous testimonial"
-        onClick={() => onMove(-1)}
+        onClick={handle(-1)}
       />
       <Button
         size="round"
         aria-label="Next testimonial"
-        onClick={() => onMove(1)}
+        onClick={handle(1)}
       />
     </div>
   )

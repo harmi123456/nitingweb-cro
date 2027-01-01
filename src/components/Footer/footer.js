@@ -8,14 +8,15 @@ const pages = navigation
   .map(({ label, href }) => ({ label, href: href ?? '#our-work' }))
 
 export const columns = [
-  { title: 'Explore', links: pages },
+  { title: 'Explore', collapsible: true, links: pages },
   {
     title: 'Services',
+    collapsible: true,
     links: [
-      { label: 'Shopify builds', href: '#features' },
-      { label: 'Speed optimization', href: '#speed' },
-      { label: 'CRO & A/B testing', href: '#cro-process' },
-      { label: 'Long-term support', href: '#features' },
+      { label: 'Shopify Builds', href: '#features' },
+      { label: 'Speed Optimization', href: '#speed' },
+      { label: 'CRO & A/B Testing', href: '#cro-process' },
+      { label: 'Long-Term Support', href: '#features' },
     ],
   },
   {

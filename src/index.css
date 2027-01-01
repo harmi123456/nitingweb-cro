@@ -16,6 +16,12 @@
   --subheadline: 600 clamp(1.75rem, 1.15rem + 2vw, 3rem) / 1.04
     'DM Sans Variable', 'DM Sans', sans-serif;
   --subheadline-tracking: -0.045em;
+  --menu-surface: radial-gradient(
+      90% 130% at 0 100%,
+      rgb(217 10 44 / 0.2),
+      transparent 62%
+    )
+    #121014;
 }
 
 * {
@@ -23,6 +29,11 @@
     var(--page-gutter),
     calc((100% - var(--page-width)) / 2)
   );
+}
+
+::selection {
+  background: #ffc2cb;
+  color: #111013;
 }
 
 body {

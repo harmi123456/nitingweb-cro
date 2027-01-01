@@ -1,6 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import Button from '../Button/Button.jsx'
+import { press } from '../Button/press.js'
 import { features } from './features.jsx'
 import { useDrift } from './useDrift.js'
+import { useGlide } from './useGlide.js'
 import styles from './FeatureSection.module.css'
 
 const COPIES = [0, 1, 2]
@@ -8,7 +11,6 @@ const COPIES = [0, 1, 2]
 export default function FeatureSection() {
   const scrollerRef = useRef(null)
   const listRef = useRef(null)
-  const [paused, setPaused] = useState(false)
 
   useLayoutEffect(() => {
     const scroller = scrollerRef.current
@@ -17,7 +19,13 @@ export default function FeatureSection() {
       first.offsetLeft + first.offsetWidth / 2 - scroller.clientWidth / 2
   }, [])
 
-  useDrift(scrollerRef, listRef, features.length, paused)
+  useDrift(scrollerRef, listRef, features.length)
+  const glide = useGlide(scrollerRef, listRef, features.length)
+
+  const handle = (direction) => (event) => {
+    press(event.currentTarget)
+    glide(direction)
+  }
 
   useEffect(() => {
     const cards = [...listRef.current.children]
@@ -59,20 +67,15 @@ export default function FeatureSection() {
             after launch.
           </p>
         </div>
-        <button
-          type="button"
-          className={styles.toggle}
-          onClick={() => setPaused((value) => !value)}
-          aria-label={paused ? 'Play card movement' : 'Pause card movement'}
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            {paused ? (
-              <path d="M8 5.5v13l10.5-6.5z" />
-            ) : (
-              <path d="M7.5 6h3v12h-3zM13.5 6h3v12h-3z" />
-            )}
-          </svg>
-        </button>
+        <div className={styles.arrows} role="group" aria-label="Feature cards">
+          <Button
+            className={styles.previous}
+            size="round"
+            aria-label="Previous card"
+            onClick={handle(-1)}
+          />
+          <Button size="round" aria-label="Next card" onClick={handle(1)} />
+        </div>
       </header>
 
       <div className={styles.stage}>

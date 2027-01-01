@@ -1,14 +1,12 @@
 .section {
-  --brand: #d90a2c;
-  --ink: #111013;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --display: 'DM Sans Variable', 'DM Sans', sans-serif;
+  --line: rgb(255 255 255 / 30%);
   --progress: 0;
 
   position: relative;
-  padding: clamp(56px, 5.4vw, 88px) var(--page-inset) clamp(44px, 4.4vw, 72px);
+  padding: clamp(56px, 5.4vw, 88px) var(--page-inset) var(--page-gutter);
   overflow: clip;
-  background: linear-gradient(#f7d8cc calc(100% - 2px), var(--brand) 0);
+  background: linear-gradient(#f7d8cc calc(100% - 4px), #121014 0);
   color: #fff;
   font-family: 'Inter Variable', Inter, sans-serif;
   font-size: 1.0625rem;
@@ -20,12 +18,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: radial-gradient(
-      70% 90% at 92% 0,
-      rgb(255 92 82 / 60%),
-      transparent
-    )
-    var(--brand);
+  background: var(--menu-surface);
   clip-path: inset(
     0 calc((1 - var(--progress)) * 5vw) 0 round
       calc((1 - var(--progress)) * 48px) calc((1 - var(--progress)) * 48px) 0 0
@@ -38,9 +31,11 @@
 }
 
 .promise {
+  text-align: center;
   font: var(--headline);
   letter-spacing: var(--headline-tracking);
   text-transform: capitalize;
+  text-wrap: balance;
 }
 
 .promise > span {
@@ -48,7 +43,7 @@
 }
 
 .promise > span:first-child {
-  color: rgb(255 255 255 / 72%);
+  color: rgb(255 255 255 / 82%);
 }
 
 .stitched {
@@ -98,8 +93,8 @@
 
 .talk {
   display: grid;
-  gap: 22px;
-  margin-top: 44px;
+  gap: 28px;
+  margin-top: clamp(40px, 4vw, 64px);
 }
 
 .talk h2 {
@@ -110,28 +105,28 @@
 }
 
 .invite p {
-  max-width: 34em;
+  max-width: 35em;
   margin-top: 14px;
   text-wrap: pretty;
 }
 
+.trust,
 .invite p,
-.trust {
+.benefits li {
   opacity: 0;
   transform: translateY(22px);
   transition:
-    opacity 0.8s 0.25s,
-    transform 1s 0.25s var(--ease);
+    opacity 0.8s calc(0.2s + var(--n, 0) * 90ms),
+    transform 1s calc(0.2s + var(--n, 0) * 90ms) var(--ease);
 }
 
-[data-in] :is(.invite p, .trust) {
+[data-in] :is(.trust, .invite p, .benefits li) {
   opacity: 1;
   transform: none;
 }
 
 .trust {
   display: flex;
-  order: 1;
   align-items: center;
   gap: 16px;
 }
@@ -146,53 +141,107 @@
 .trust p {
   max-width: 15em;
   font-weight: 500;
+  line-height: 1.4;
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefits li {
+  --n: 1;
+
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 12px;
+  padding-inline: 8px;
+  font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
+  font-weight: 500;
   line-height: 1.35;
+  text-align: center;
 }
 
-.call {
-  --ring: #fff;
+.benefits li + li {
+  --n: 2;
 
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 0.8s 0.4s,
-    transform 1s 0.4s var(--ease);
+  border-left: 1px solid var(--line);
 }
 
-[data-in] .call {
-  opacity: 1;
-  transform: none;
+.benefits li + li + li {
+  --n: 3;
+}
+
+.benefits svg {
+  box-sizing: border-box;
+  width: 46px;
+  padding: 10px;
+  border: 1.5px solid rgb(255 255 255 / 60%);
+  border-radius: var(--radius-m);
+  background: rgb(255 255 255 / 8%);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 @media (min-width: 640px) {
   .talk {
-    grid-template-columns: 1fr auto;
-    gap: 28px 40px;
+    grid-template-columns: auto 1fr;
+    gap: 32px 0;
     align-items: center;
-    margin-top: clamp(48px, 5.4vw, 84px);
-  }
-
-  .trust {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 1000px) {
-  .talk {
-    grid-template-columns: 4fr 7fr auto;
-    gap: clamp(28px, 4vw, 72px);
   }
 
   .trust {
     display: grid;
-    grid-column: auto;
-    order: 0;
-    gap: 12px;
+    gap: 14px;
+    width: 232px;
   }
 
   .trust img {
     width: 168px;
     margin-left: -8px;
+  }
+
+  .invite {
+    padding-left: clamp(28px, 3.6vw, 64px);
+    border-left: 1px solid var(--line);
+  }
+
+  .benefits {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1100px) {
+  .talk {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .trust {
+    width: clamp(216px, 19vw, 290px);
+  }
+
+  .invite {
+    padding-right: clamp(24px, 3vw, 56px);
+  }
+
+  .benefits {
+    grid-template-columns: repeat(3, clamp(112px, 9.4vw, 142px));
+    grid-column: auto;
+    align-self: stretch;
+    align-items: center;
+    padding-left: clamp(12px, 1.4vw, 24px);
+    border-left: 1px solid var(--line);
+  }
+
+  .benefits li {
+    padding-inline: clamp(6px, 0.8vw, 14px);
   }
 }
 
@@ -208,9 +257,9 @@
   }
 
   .mask > span,
-  .invite p,
   .trust,
-  .call {
+  .invite p,
+  .benefits li {
     opacity: 1;
     transform: none;
   }

@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import logo from '../../../assets/nittingweb-logo-white.png'
 import Button from '../Button/Button.jsx'
 import { CALL_URL } from '../Header/navigation.js'
 import { trackPointer } from '../SpeedSection/hooks.js'
 import { FOUNDED, SITE_URL, columns, legal, socials } from './footer.js'
+import { useMobile } from './useMobile.js'
 import { useReveal } from './useReveal.js'
 import styles from './Footer.module.css'
 
@@ -10,7 +12,7 @@ const LETTERS = [...'NittingWeb']
 const MIDDLE = (LETTERS.length - 1) / 2
 
 const groups = socials.length
-  ? [...columns, { title: 'Social', links: socials }]
+  ? [...columns, { title: 'Social', collapsible: true, links: socials }]
   : columns
 
 function FooterLink({ label, href }) {
@@ -23,6 +25,52 @@ function FooterLink({ label, href }) {
     >
       <span>{label}</span>
     </a>
+  )
+}
+
+function Column({ group, index, open, onToggle }) {
+  const { title, collapsible, links } = group
+  const accordion = useMobile() && collapsible
+  const id = `footer-${title.toLowerCase()}`
+
+  return (
+    <div
+      className={collapsible && styles.collapsible}
+      data-open={open || undefined}
+    >
+      <h2 style={{ '--i': index * 2 + 1 }}>
+        {accordion ? (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={id}
+            onClick={onToggle}
+          >
+            {title}
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        ) : (
+          title
+        )}
+      </h2>
+      <div id={id} className={styles.links}>
+        <ul role="list">
+          {links.map((link, row) => (
+            <li key={link.label} style={{ '--i': index * 2 + row + 2 }}>
+              {link.href === CALL_URL ? (
+                <Button className={styles.call} href={link.href} size="small">
+                  {link.label}
+                </Button>
+              ) : (
+                <FooterLink {...link} />
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   )
 }
 
@@ -46,9 +94,15 @@ function Wordmark() {
 
 export default function Footer() {
   const [ref, revealed] = useReveal(0.12)
+  const [open, setOpen] = useState(null)
 
   return (
-    <footer ref={ref} className={styles.footer} data-in={revealed}>
+    <footer
+      ref={ref}
+      className={styles.footer}
+      role="contentinfo"
+      data-in={revealed}
+    >
       <div className={styles.panel} {...trackPointer}>
         <div className={styles.top}>
           <div className={styles.brand}>
@@ -63,30 +117,16 @@ export default function Footer() {
           </div>
 
           <nav className={styles.columns} aria-label="Footer">
-            {groups.map(({ title, links }, column) => (
-              <div key={title}>
-                <h2 style={{ '--i': column * 2 + 1 }}>{title}</h2>
-                <ul role="list">
-                  {links.map((link, row) => (
-                    <li
-                      key={link.label}
-                      style={{ '--i': column * 2 + row + 2 }}
-                    >
-                      {link.href === CALL_URL ? (
-                        <Button
-                          className={styles.call}
-                          href={link.href}
-                          size="small"
-                        >
-                          {link.label}
-                        </Button>
-                      ) : (
-                        <FooterLink {...link} />
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            {groups.map((group, i) => (
+              <Column
+                key={group.title}
+                group={group}
+                index={i}
+                open={open === group.title}
+                onToggle={() =>
+                  setOpen(open === group.title ? null : group.title)
+                }
+              />
             ))}
           </nav>
         </div>
