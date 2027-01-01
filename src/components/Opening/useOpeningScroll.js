@@ -2,12 +2,14 @@ import { useEffect, useRef } from 'react'
 
 const SMOOTHING = 0.14
 const RESTING_SCREEN = 2
+const SLIDE_EVERY = 3000
+const SLIDE_TIME = 900
+const SPACING = 1.1
+const DRAG_THRESHOLD = 40
 
 const clamp = (value) => Math.min(1, Math.max(0, value))
 const part = (value, start, end) => clamp((value - start) / (end - start))
-const mix = (from, to, amount) => from + (to - from) * amount
 const glide = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2)
-const settle = (t) => 1 - (1 - t) ** 3
 
 export function useOpeningScroll() {
   const ref = useRef(null)
@@ -17,9 +19,6 @@ export function useOpeningScroll() {
     const find = (name) => root.querySelector(`[data-${name}]`)
     const intro = find('intro')
     const photo = find('photo')
-    const screens = find('screens')
-    const stage = find('stage')
-    const content = find('content')
     const row = find('row')
     const cards = [...row.querySelectorAll('[data-card]')]
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -27,31 +26,22 @@ export function useOpeningScroll() {
     let size = {}
     let current = null
     let frame = 0
+    let position = RESTING_SCREEN
+    let sliding = 0
+    let timer = 0
+    let visible = false
+    let drag = null
 
     const measure = () => {
-      const width = root.clientWidth
-      const height = stage.offsetHeight
-      const header = width >= 1024 ? 96 : 68
-      const spare = height - header - cards[0].offsetHeight
-      const top = header + Math.max(18, spare / 2 - 8)
-      size = {
-        height,
-        intro: intro.offsetHeight,
-        pin: screens.offsetHeight - stage.offsetHeight,
-        lift: Math.max(0, row.offsetTop - top),
-        card: cards[0].offsetWidth,
-      }
+      size = { intro: intro.offsetHeight, card: cards[0].offsetWidth }
     }
 
-    const placeCards = (position) => {
+    const placeCards = () => {
       const count = cards.length
       cards.forEach((card, i) => {
-        let offset = i - position
-        if (position >= RESTING_SCREEN) {
-          offset = ((((offset + 3) % count) + count) % count) - 3
-        }
+        const offset = ((((i - position + 3) % count) + count) % count) - 3
         const distance = Math.abs(offset)
-        const x = offset * size.card * 1.1
+        const x = offset * size.card * SPACING
         const y = distance ** 1.3 * size.card * 0.1
         card.style.transform = `translate3d(${x}px, ${y}px, 0)`
         card.style.opacity = clamp((3 - distance) / 0.6)
@@ -60,18 +50,7 @@ export function useOpeningScroll() {
 
     const draw = (scroll) => {
       const leave = clamp(scroll / size.intro)
-      const pinned = clamp((scroll - size.intro) / size.pin)
-      const exit = clamp((scroll - size.intro - size.pin) / size.height)
-      const lift = glide(part(pinned, 0.04, 0.46)) * size.lift
-      const position =
-        mix(-3.4, RESTING_SCREEN, settle(part(leave, 0.5, 1))) +
-        glide(part(pinned, 0.08, 0.46)) +
-        glide(part(pinned, 0.58, 0.92)) +
-        glide(part(exit, 0.04, 0.6))
-
       photo.style.transform = `translate3d(0, ${leave * size.intro * 0.18}px, 0)`
-      content.style.transform = `translate3d(0, ${-lift}px, 0)`
-      placeCards(position)
     }
 
     const tick = () => {
@@ -87,17 +66,87 @@ export function useOpeningScroll() {
       frame ||= requestAnimationFrame(tick)
     }
 
+    const slideTo = (target) => {
+      cancelAnimationFrame(sliding)
+      if (still) {
+        position = target
+        placeCards()
+        return
+      }
+      const from = position
+      const start = performance.now()
+      const step = (now) => {
+        const progress = part(now - start, 0, SLIDE_TIME)
+        position = from + (target - from) * glide(progress)
+        placeCards()
+        if (progress < 1) sliding = requestAnimationFrame(step)
+      }
+      sliding = requestAnimationFrame(step)
+    }
+
+    const pause = () => clearInterval(timer)
+
+    const play = () => {
+      pause()
+      if (still || !visible || drag) return
+      timer = setInterval(
+        () => slideTo(Math.round(position) + 1),
+        SLIDE_EVERY,
+      )
+    }
+
+    const grab = (event) => {
+      if (event.button !== 0) return
+      cancelAnimationFrame(sliding)
+      drag = { id: event.pointerId, x: event.clientX, from: position }
+      row.setPointerCapture(event.pointerId)
+      row.dataset.dragging = ''
+      pause()
+    }
+
+    const move = (event) => {
+      if (drag?.id !== event.pointerId) return
+      position = drag.from - (event.clientX - drag.x) / (size.card * SPACING)
+      placeCards()
+    }
+
+    const release = (event) => {
+      if (drag?.id !== event.pointerId) return
+      const distance = event.clientX - drag.x
+      let target = Math.round(position)
+      if (
+        Math.abs(distance) > DRAG_THRESHOLD &&
+        target === Math.round(drag.from)
+      ) {
+        target -= Math.sign(distance)
+      }
+      drag = null
+      delete row.dataset.dragging
+      slideTo(target)
+      play()
+    }
+
+    row.addEventListener('pointerdown', grab)
+    row.addEventListener('pointermove', move)
+    row.addEventListener('pointerup', release)
+    row.addEventListener('pointercancel', release)
+
+    const playback = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      play()
+    })
+    playback.observe(row)
+
     const resize = new ResizeObserver(() => {
       measure()
-      if (still) {
-        placeCards(RESTING_SCREEN)
-      } else {
+      placeCards()
+      if (!still) {
         draw(current ?? -root.getBoundingClientRect().top)
         request()
       }
     })
     resize.observe(root)
-    resize.observe(content)
+    resize.observe(row)
 
     const visibility = new IntersectionObserver(([entry]) => {
       if (still) return
@@ -114,6 +163,13 @@ export function useOpeningScroll() {
       visibility.disconnect()
       removeEventListener('scroll', request)
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(sliding)
+      pause()
+      playback.disconnect()
+      row.removeEventListener('pointerdown', grab)
+      row.removeEventListener('pointermove', move)
+      row.removeEventListener('pointerup', release)
+      row.removeEventListener('pointercancel', release)
     }
   }, [])
 

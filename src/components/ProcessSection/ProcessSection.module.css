@@ -322,6 +322,31 @@
 }
 
 @media (max-width: 639px) {
+  .intro,
+  .proof {
+    text-align: center;
+  }
+
+  .badge {
+    place-self: center;
+  }
+
+  .talk {
+    justify-content: center;
+  }
+
+  .line {
+    display: inline;
+  }
+
+  .line + .line::before {
+    content: ' ';
+  }
+
+  .test {
+    margin-inline: auto;
+  }
+
   .reason {
     order: 1;
   }

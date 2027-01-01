@@ -12,11 +12,10 @@ export default function Screens() {
       ref={ref}
       className={styles.screens}
       aria-labelledby="screens-heading"
-      data-screens
       data-in={inView || undefined}
     >
-      <div className={styles.stage} data-stage>
-        <div className={styles.content} data-content>
+      <div className={styles.stage}>
+        <div className={styles.content}>
           <p className={styles.eyebrow}>Fully bespoke, custom code</p>
           <h2 id="screens-heading">
             <Words lines={['Mobile first.', 'Fully Custom.']} />
@@ -36,6 +35,7 @@ export default function Screens() {
                 src={screen}
                 width="600"
                 height="1298"
+                draggable="false"
                 alt={`${name} store on a phone`}
                 data-card
               />

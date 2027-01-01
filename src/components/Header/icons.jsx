@@ -23,7 +23,7 @@ export const SearchIcon = () => (
 
 export const MenuIcon = () => (
   <Icon>
-    <path d="M4 8h16M4 16h16" />
+    <path d="M3.5 6.5h17M10.5 12h10M3.5 17.5h17" />
   </Icon>
 )
 
