@@ -4,6 +4,18 @@
   box-sizing: border-box;
 }
 
+:root {
+  --page-width: 1520px;
+  --page-gutter: clamp(16px, 2.2vw, 40px);
+}
+
+* {
+  --page-inset: max(
+    var(--page-gutter),
+    calc((100% - var(--page-width)) / 2)
+  );
+}
+
 body {
   margin: 0;
   background: #fff;

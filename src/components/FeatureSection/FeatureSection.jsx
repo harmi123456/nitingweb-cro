@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { features } from './features.jsx'
 import { useDrift } from './useDrift.js'
 import styles from './FeatureSection.module.css'
 
-// The set is repeated so the loop never runs out of cards on wide screens.
 const COPIES = [0, 1, 2]
 
 export default function FeatureSection() {
@@ -11,19 +10,37 @@ export default function FeatureSection() {
   const listRef = useRef(null)
   const [paused, setPaused] = useState(false)
 
+  useLayoutEffect(() => {
+    const scroller = scrollerRef.current
+    const first = listRef.current.children[features.length]
+    scroller.scrollLeft =
+      first.offsetLeft + first.offsetWidth / 2 - scroller.clientWidth / 2
+  }, [])
+
   useDrift(scrollerRef, listRef, features.length, paused)
 
-  // Touch screens have no hover, so the card crossing the centre lights up.
   useEffect(() => {
+    const cards = [...listRef.current.children]
+    const centered = new Set()
     const observer = new IntersectionObserver(
       (entries) => {
         for (const { target, isIntersecting } of entries) {
-          target.toggleAttribute('data-centered', isIntersecting)
+          if (isIntersecting) centered.add(target)
+          else centered.delete(target)
         }
+        const active = [...centered].map(
+          (card) => cards.indexOf(card) % features.length,
+        )
+        cards.forEach((card, i) =>
+          card.toggleAttribute(
+            'data-centered',
+            active.includes(i % features.length),
+          ),
+        )
       },
       { root: scrollerRef.current, rootMargin: '0px -49.5% 0px -49.5%' },
     )
-    for (const card of listRef.current.children) observer.observe(card)
+    for (const card of cards) observer.observe(card)
     return () => observer.disconnect()
   }, [])
 
@@ -57,30 +74,32 @@ export default function FeatureSection() {
         </button>
       </header>
 
-      <div
-        ref={scrollerRef}
-        className={styles.scroller}
-        role="region"
-        aria-label="What you get"
-        tabIndex={0}
-      >
-        <ul ref={listRef} className={styles.list}>
-          {COPIES.map((copy) =>
-            features.map(({ title, description, icon }) => (
-              <li
-                key={`${copy}-${title}`}
-                className={copy ? `${styles.card} ${styles.copy}` : styles.card}
-                aria-hidden={copy ? true : undefined}
-              >
-                <span className={styles.icon}>{icon}</span>
-                <div className={styles.text}>
-                  <h3 className={styles.title}>{title}</h3>
-                  <p className={styles.description}>{description}</p>
-                </div>
-              </li>
-            )),
-          )}
-        </ul>
+      <div className={styles.stage}>
+        <div
+          ref={scrollerRef}
+          className={styles.scroller}
+          role="region"
+          aria-label="What you get"
+          tabIndex={0}
+        >
+          <ul ref={listRef} className={styles.list}>
+            {COPIES.map((copy) =>
+              features.map(({ title, description, icon }) => (
+                <li
+                  key={`${copy}-${title}`}
+                  className={styles.card}
+                  aria-hidden={copy ? true : undefined}
+                >
+                  <span className={styles.icon}>{icon}</span>
+                  <div className={styles.text}>
+                    <h3 className={styles.title}>{title}</h3>
+                    <p className={styles.description}>{description}</p>
+                  </div>
+                </li>
+              )),
+            )}
+          </ul>
+        </div>
       </div>
     </section>
   )

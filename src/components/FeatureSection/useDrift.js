@@ -1,14 +1,9 @@
 import { useEffect, useRef } from 'react'
 
-const SPEED = 32 // px per second
-const RESUME_DELAY = 2000 // ms to wait after someone scrolls the row themselves
-const START_DELAY = 1200 // ms to rest when the row comes into view
+const SPEED = 32
+const RESUME_DELAY = 2000
+const START_DELAY = 1200
 
-/**
- * Slowly drifts a native horizontal scroller and loops it seamlessly.
- * The scroller stays a real scroll container, so swipe, trackpad and arrow
- * keys keep working. Expects the item set to be repeated inside `listRef`.
- */
 export function useDrift(scrollerRef, listRef, setSize, paused) {
   const pausedRef = useRef(paused)
   useEffect(() => {
@@ -37,7 +32,6 @@ export function useDrift(scrollerRef, listRef, setSize, paused) {
       const elapsed = Math.min(now - last, 64)
       last = now
 
-      // The row is somewhere we didn't put it: a person is scrolling.
       if (Math.abs(scroller.scrollLeft - position) > 1.5) {
         position = scroller.scrollLeft
         resumeAt = now + RESUME_DELAY

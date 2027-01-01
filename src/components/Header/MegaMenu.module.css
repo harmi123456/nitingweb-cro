@@ -1,0 +1,218 @@
+.root {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.trigger {
+  gap: 4px;
+}
+
+.trigger svg {
+  width: 16px;
+  height: 16px;
+  margin-right: -3px;
+  transition: transform 0.5s var(--ease);
+}
+
+.root[data-open] .trigger {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.root[data-open] .trigger svg {
+  transform: rotate(180deg);
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: -1px;
+  left: -1px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(20px, 2.4vw, 44px);
+  max-height: calc(100dvh - 130px);
+  padding: 14px 14px 14px clamp(22px, 2.4vw, 40px);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 30px;
+  background: radial-gradient(
+      90% 130% at 0 100%,
+      rgb(217 10 44 / 0.2),
+      transparent 62%
+    )
+    #121014;
+  box-shadow: 0 40px 80px -24px rgb(0 0 0 / 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-14px) scale(0.985);
+  transform-origin: 50% 0;
+  transition:
+    opacity 0.2s 0.1s ease-in,
+    transform 0.34s ease-in,
+    visibility 0s 0.34s;
+}
+
+.root[data-open] .panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.18s ease-out,
+    transform 0.7s var(--ease),
+    visibility 0s;
+}
+
+.panel::before {
+  position: absolute;
+  inset: -27px 0 100%;
+  content: '';
+}
+
+.root:not([data-open]) .panel::before {
+  display: none;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2vw, 36px);
+  align-content: center;
+  padding-block: 18px;
+}
+
+.group p,
+.group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group p {
+  padding-bottom: 14px;
+  color: rgb(255 255 255 / 0.6);
+  font-size: 0.9375rem;
+}
+
+.group :is(p, li) {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.2s,
+    transform 0.3s;
+}
+
+.root[data-open] .group :is(p, li) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s calc(60ms + var(--i) * 40ms),
+    transform 0.8s calc(60ms + var(--i) * 40ms) var(--ease);
+}
+
+.group a {
+  position: relative;
+  display: block;
+  padding: 11px 0 13px;
+  color: rgb(255 255 255 / 0.55);
+  text-decoration: none;
+  transition: color 0.35s;
+}
+
+.group a::before {
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 0;
+  width: 4px;
+  border-radius: 4px;
+  background: #ff3352;
+  content: '';
+  transform: scaleY(0);
+  transition: transform 0.5s var(--ease);
+}
+
+.group a > * {
+  display: block;
+  transition: transform 0.5s var(--ease);
+}
+
+.group a[data-active] {
+  color: #fff;
+}
+
+.group a[data-active]::before {
+  transform: none;
+}
+
+.group a[data-active] > * {
+  transform: translateX(16px);
+}
+
+.name {
+  font-size: clamp(1.625rem, 0.7rem + 1.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.group small {
+  padding-top: 5px;
+  font-size: 0.875rem;
+}
+
+.preview {
+  position: relative;
+  min-height: clamp(340px, 27vw, 420px);
+  overflow: hidden;
+  border-radius: 18px;
+  clip-path: inset(0 0 100% 0 round 18px);
+  transition: clip-path 0.3s;
+}
+
+.root[data-open] .preview {
+  clip-path: inset(0 round 18px);
+  transition: clip-path 0.95s 0.12s var(--ease);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  background: var(--tone);
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+
+.scene[data-active] {
+  opacity: 1;
+}
+
+.page {
+  position: absolute;
+  inset: 11% 9% 0;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
+  transform: translateY(26%) rotate(3deg);
+  transition: transform 0.45s ease-in;
+}
+
+.scene[data-active] .page {
+  transform: none;
+  transition: transform 0.9s var(--ease);
+}
+
+.page img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0s 0.45s;
+}
+
+.root[data-open] .scene[data-active] img {
+  transform: translateY(-38%);
+  transition: transform 16s 0.6s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[data-open] .scene[data-active] img {
+    transform: none;
+  }
+}
